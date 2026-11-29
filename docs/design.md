@@ -53,6 +53,19 @@ Made while building (October 19, 2026), each for the reason given:
    `python/06_source_check.py` holds that check as a gate
    (`output/source_check.csv`).
 
+8. **After an outside review (November 28, 2026).** The published
+   streakiness test (streaks carry across periods, stops shuffled within the
+   game) stays the primary definition, because it was fixed before counting.
+   Two other definitions are reported beside it, since period-final
+   possessions are stops far more often than others: drop each period's
+   last possession, and reset streaks at each period. They change the sign
+   of the z, not its size, so the write-up states the size and shows all
+   three (`python/08_robustness.py`). A stratified baseline that shuffles
+   stops only within position classes, and a model of whether kills predict
+   winning beyond stop rate, were not built. R was rewritten to start from
+   the raw files instead of a copy Python wrote, and every published table
+   is now reconciled.
+
 ## Data checks
 
 - Every archive OPPONENT abbreviation matched one of its game's two

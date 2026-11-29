@@ -1,9 +1,76 @@
 # The R twins of python/lib.py, written from its docstrings. tests/R pins
 # them to the same fixtures as tests/python.
 
-suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(readr)
+})
 
 YEARS <- list(nba = 2000:2025, wnba = 2009:2026)
+ARCHIVE <- Sys.getenv("PBP_ARCHIVE", "../.pbp-archive")
+LIVE_DIR <- "../playbyplay-study/data/possessions"
+RAW_COLS <- c("GAMEID", "PERIOD", "STARTTIME", "ENDTIME", "OPPONENT")
+LIVE_COLS <- c("game_id", "PERIOD", "start_secs", "end_secs", "offense_team_id",
+               "FGA", "TURNOVERS", "FTA")
+
+# The archive's possession rows for one season, read straight from the
+# downloaded tar.xz (the same file python/lib.py reads), every column as
+# text, duplicate rows dropped.
+archive_possessions <- function(league, year) {
+  name <- sprintf("%spbpstats_%d", if (league == "wnba") "wnba_" else "", year)
+  path <- file.path(ARCHIVE, "raw", paste0(name, ".tar.xz"))
+  read_csv(archive::archive_read(path, paste0(name, ".csv")), col_select = all_of(RAW_COLS),
+           col_types = cols(.default = col_character()), progress = FALSE) |>
+    distinct()
+}
+
+# A live build's possession rows as playbyplay-study stored them.
+live_raw <- function(name) {
+  nanoparquet::read_parquet(file.path(LIVE_DIR, paste0(name, ".parquet")), col_select = LIVE_COLS)
+}
+
+# A live build as stored, in possessions()' schema, with no corrections: the
+# comparison row of python/06_source_check.py.
+live_uncorrected <- function(raw, finals) {
+  ok <- finals |> filter(status == "ok") |> select(gameId, home_id, away_id)
+  raw |>
+    transmute(gameId = gsub(" ", "0", sprintf("%010s", as.character(game_id))),
+              period = as.integer(PERIOD), start = start_secs, end = end_secs,
+              off = as.numeric(offense_team_id)) |>
+    inner_join(ok, by = "gameId") |>
+    mutate(abbr_ok = off == home_id | off == away_id,
+           dfn = if_else(off == home_id, away_id, home_id)) |>
+    arrange(gameId, period, desc(start), desc(end), off) |>
+    group_by(gameId) |> mutate(ord = as.integer(row_number() - 1L)) |> ungroup() |>
+    select(gameId, period, start, end, off, dfn, ord, abbr_ok)
+}
+
+# Each possession's place in its period, in game order: "last" (the period's
+# final possession), "second_to_last", "first", or "middle", in that order of
+# precedence. p: possessions with ord.
+position_class <- function(p) {
+  p |>
+    group_by(gameId, period) |>
+    mutate(r = ord - min(ord), m = n()) |>
+    ungroup() |>
+    mutate(pos = case_when(r == m - 1 ~ "last", r == m - 2 ~ "second_to_last",
+                           r == 0 ~ "first", .default = "middle")) |>
+    select(-r, -m)
+}
+
+# One row per stop sequence (the groups in keys, in ord order): its length n,
+# its stops, and its kills, floor(run / 3) summed over its runs. Each score
+# starts a new block, so the stops inside a block form one run.
+sequences <- function(p, keys) {
+  p |>
+    arrange(across(all_of(c(keys, "ord")))) |>
+    group_by(across(all_of(keys))) |>
+    mutate(brk = cumsum(stop == 0)) |>
+    group_by(across(all_of(c(keys, "brk")))) |>
+    summarise(n = n(), L = sum(stop), .groups = "drop") |>
+    group_by(across(all_of(keys))) |>
+    summarise(n = sum(n), stops = sum(L), kills = sum(L %/% 3), .groups = "drop")
+}
 
 season_label <- function(league, year) {
   if (league == "nba") sprintf("%d-%02d", year, (year + 1) %% 100) else as.character(year)

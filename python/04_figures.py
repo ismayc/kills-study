@@ -13,9 +13,9 @@ Figures:
                          (team_seasons.csv, summary.csv)
   fig2_streak_z_py       observed against random-order kills by season: z,
                          with the +/-1.96 band and the seasons outside it named
-                         (league_seasons.csv)
+                         (league_seasons.csv); the two live-build seasons grey
   fig3_kill_rate_py      league kill rate by season, observed and expected
-                         (league_seasons.csv)
+                         (league_seasons.csv); the two live-build seasons grey
   fig4_perm_baseline_py  the NBA's top kill-rate team-season: the exact
                          distribution of its kills with each game's stops in a
                          random order, its observed kills, and what a
@@ -108,8 +108,14 @@ def fig_scatter(ts: pl.DataFrame, summ: pl.DataFrame) -> go.Figure:
         r = ts.filter(pl.col("league") == lg).sort("kill_rate")
         lo, hi = r.row(0, named=True), r.row(-1, named=True)
         f.add_trace(go.Scatter(
-            x=[100 * hi["stop_rate"], 100 * lo["stop_rate"]], y=[hi["kill_rate"], lo["kill_rate"]],
+            x=[100 * hi["stop_rate"]], y=[hi["kill_rate"]],
             mode="markers", showlegend=False, hoverinfo="skip",
+            marker=dict(size=9, color=COLORS[lg], opacity=1)))
+        # The lowest points sit close together at the bottom left, so they are
+        # named in the legend (built from the data), not by text on the plot.
+        f.add_trace(go.Scatter(
+            x=[100 * lo["stop_rate"]], y=[lo["kill_rate"]], mode="markers",
+            name=f"{name} lowest: {lo['season']} {lo['team']}", hoverinfo="skip",
             marker=dict(size=9, color=COLORS[lg], opacity=1)))
         hx, hy = 100 * hi["stop_rate"], hi["kill_rate"]
         if lg == "nba":
@@ -124,14 +130,30 @@ def fig_scatter(ts: pl.DataFrame, summ: pl.DataFrame) -> go.Figure:
         else:
             note(f, hx, hy, f"{name} best: {hi['season']} {hi['team']}",
                  color=COLORS[lg], xanchor="right", yanchor="bottom", xshift=-6, yshift=6)
-        note(f, 100 * lo["stop_rate"], lo["kill_rate"], f"{name} lowest: {lo['season']} {lo['team']}",
-             color=COLORS[lg], xanchor="left", yanchor="top", xshift=6, yshift=-6)
+    # Room below the lowest point and above the highest, so the two labels
+    # that hang outside the cloud never reach the x tick labels or the title.
+    kr = ts["kill_rate"]
+    span = float(kr.max() - kr.min())
+    f.update_yaxes(range=[float(kr.min()) - 0.22 * span, float(kr.max()) + 0.14 * span])
     r2 = {r["league"]: r["r2_stop_kill"] for r in summ.iter_rows(named=True)}
     f.update_layout(**base_layout(f"Kill rate is stop rate: it explains {r2['nba']:.0%} (NBA) and "
                                   f"{r2['wnba']:.0%} (WNBA) of the variation",
                                   "Opponent possessions ending in no points (%)",
                                   "Kills per 100 opponent possessions"))
     return f
+
+
+def live_marks(f: go.Figure, ls: pl.DataFrame, col: str) -> None:
+    """Redraw the two live-build seasons in grey over their league's marker,
+    with a legend entry, so they read as a second possession source. No text
+    is added, so nothing new can sit on a mark."""
+    live = ls.filter(pl.struct("league", "year").map_elements(
+        lambda s: lib.source(s["league"], s["year"]) == "live", return_dtype=pl.Boolean))
+    f.add_trace(go.Scatter(
+        x=live["year"].to_list(), y=live[col].to_list(), mode="markers",
+        name="Newest season (second possession source)", marker=dict(size=9, color=GREY),
+        customdata=live["season"].to_list(),
+        hovertemplate="%{customdata}: live-feed build, corrected<extra></extra>"))
 
 
 def fig_z(ls: pl.DataFrame) -> go.Figure:
@@ -150,18 +172,31 @@ def fig_z(ls: pl.DataFrame) -> go.Figure:
     f.add_hline(y=0, line=dict(color="#b5b3ad", width=1))
     yr = ls["year"]
     inside = math.erf(z / math.sqrt(2))
-    note(f, yr.min(), z, f"\u00b1{z:.2f}: {inside:.0%} of seasons fall inside by chance alone",
-         color=GREY, yanchor="bottom")
+    # The band note sits above every point, in headroom sized from the data.
+    ytop = max(3.0, float(ls["z_game"].max()) + 0.7)
+    ybot = min(-3.0, float(ls["z_game"].min()) - 0.6)
+    # The band is named in the legend (a dashed swatch), not by text on the plot.
+    f.add_trace(go.Scatter(
+        x=[int(yr.min()), int(yr.max())], y=[z, z], mode="lines",
+        name=f"\u00b1{z:.2f}: {inside:.0%} of seasons fall inside by chance alone",
+        line=dict(color=BAND, width=1, dash="dash"), hoverinfo="skip"))
+    # Seasons outside the band get a dark marker, not a text label: seasons
+    # close in time would print over each other and over the line. The caption
+    # names them and the hover gives season and z.
     out = ls.filter(pl.col("z_game").abs() > z).sort("year")
-    for r in out.iter_rows(named=True):
-        note(f, r["year"], r["z_game"], f"{r['season']}: z {r['z_game']:.2f}",
-             color=COLORS[r["league"]], xanchor="center", yanchor="top", yshift=-8)
+    f.add_trace(go.Scatter(
+        x=out["year"].to_list(), y=out["z_game"].to_list(), mode="markers",
+        name=f"Outside \u00b1{z:.2f} (named in the caption)",
+        marker=dict(size=9, color="#1a1a18"),
+        customdata=out["season"].to_list(),
+        hovertemplate="%{customdata}: z %{y:.2f}, outside the chance band<extra></extra>"))
+    live_marks(f, ls, "z_game")
     n_out = out.height
     n_all = ls.height
     f.update_layout(**base_layout(
-        f"Stops arrive in random order: {n_all - n_out} of {n_all} league-seasons sit inside "
-        "the chance band", "Season (starting year)", "z (observed minus expected kills)"))
-    f.update_yaxes(range=[min(-3.0, float(ls["z_game"].min()) - 0.6), 3.0])
+        f"Observed against random-order kills: {n_all - n_out} of {n_all} league-seasons sit "
+        "inside the chance band", "Season (starting year)", "z (observed minus expected kills)"))
+    f.update_yaxes(range=[ybot, ytop])
     return f
 
 
@@ -177,6 +212,7 @@ def fig_rate(ls: pl.DataFrame) -> go.Figure:
             x=r["year"].to_list(), y=(100 * r["exp_game"] / r["opp_poss"]).to_list(), mode="lines",
             name=f"{name} random order", line=dict(color=COLORS[lg], dash="dot"),
             hovertemplate=f"{name} %{{x}} expected: %{{y:.2f}} per 100<extra></extra>"))
+    live_marks(f, ls, "kill_rate")
     f.update_layout(**base_layout("Observed kill rates sit on top of the random-order lines "
                                   "in every season", "Season (starting year)", "Kills per 100"))
     return f
@@ -210,9 +246,15 @@ def fig_perm(pe: pl.DataFrame, ts: pl.DataFrame, ls: pl.DataFrame) -> go.Figure:
     top = 100 * pk
     # Two short lines above the bars at the observed line, one pair at the
     # league-average line: short enough not to collide on a phone.
-    note(f, t["kills"], top * 1.16, f"Observed: {t['kills']} kills", color=c, xanchor="right")
-    note(f, t["kills"], top * 1.16, f"random order: {mean:.0f} (z {t['z_game']:.2f})", color=INK2,
-         xanchor="right", yshift=-15)
+    # Short lines, right-aligned at the observed line, so the block stays
+    # inside the plot at 390px.
+    note(f, t["kills"], top * 1.5, "Observed:", color=c, xanchor="right", xshift=-4)
+    note(f, t["kills"], top * 1.5, f"{t['kills']} kills", color=c, xanchor="right", xshift=-4,
+         yshift=-15)
+    note(f, t["kills"], top * 1.5, "Random order:", color=INK2, xanchor="right", xshift=-4,
+         yshift=-34)
+    note(f, t["kills"], top * 1.5, f"{mean:.0f} (z {t['z_game']:.2f})", color=INK2,
+         xanchor="right", xshift=-4, yshift=-49)
     note(f, avg, top * 0.6, f"{lname} average", color=GREY, xanchor="left")
     note(f, avg, top * 0.6, f"kill rate: {avg:.0f}", color=GREY, xanchor="left", yshift=-15)
     f.update_layout(**base_layout(
@@ -220,7 +262,7 @@ def fig_perm(pe: pl.DataFrame, ts: pl.DataFrame, ls: pl.DataFrame) -> go.Figure:
         "not by bunching its stops", "Kills in the season", "Share of random orderings (%)",
         height=420))
     f.update_layout(showlegend=False, bargap=0.05)
-    f.update_yaxes(range=[0, top * 1.25])
+    f.update_yaxes(range=[0, top * 1.6])
     f.update_xaxes(range=[avg - 12, float(shown["kills"].max())])
     return f
 
@@ -277,7 +319,7 @@ def fig_record(rg: pl.DataFrame, records: pl.DataFrame) -> go.Figure:
     s = record_series(rg, rec)
     team, opp = rec["team"], rec["opponent"]
     c = COLORS[rec["league"]]
-    lo, hi = min(s["ys"]) - 7, max(s["ys"]) + 7
+    lo, hi = min(s["ys"]) - 11, max(s["ys"]) + 7
     f = go.Figure()
     f.add_trace(go.Scatter(
         x=[s["t0"], s["t1"], s["t1"], s["t0"], s["t0"]], y=[lo, lo, hi, hi, lo], fill="toself",
@@ -291,8 +333,11 @@ def fig_record(rg: pl.DataFrame, records: pl.DataFrame) -> go.Figure:
     for k in range(1, int(s["end_t"] // q)):
         f.add_vline(x=k * q, line=dict(color=BAND, width=1, dash="dash"))
     # Labels sit below the line's low point, either side of the streak.
-    note(f, s["t0"], lo + 2, f"Began: {s['before']:+d}", color=c, xanchor="right")
-    note(f, s["t1"], lo + 2, f"Ended: {s['after']:+d}", color=c, xanchor="left")
+    # Stacked inside the shaded span (a light band) at its foot, below the line.
+    note(f, s["t0"], lo, f"Began: {s['before']:+d}", color=c, xanchor="left", yanchor="bottom",
+         xshift=4, yshift=22)
+    note(f, s["t0"], lo, f"Ended: {s['after']:+d}", color=c, xanchor="left", yanchor="bottom",
+         xshift=4, yshift=4)
     note(f, (s["t0"] + s["t1"]) / 2, hi, f"{opp} scoreless on {rec['length']} straight",
          color=c, xanchor="center", yanchor="top", yshift=-4)
     note(f, (s["t0"] + s["t1"]) / 2, hi, "possessions", color=c, xanchor="center", yanchor="top",
@@ -337,17 +382,16 @@ def fig_leaders(lead: pl.DataFrame, ts: pl.DataFrame, summ: pl.DataFrame) -> go.
         customdata=[[100 * r["stop_rate"], r["z_game"]] for r in rows],
         hovertemplate="%{y}: %{x:.2f} kills per 100, stops %{customdata[0]:.1f}%, "
                       "z %{customdata[1]:.2f}<extra></extra>"))
-    # The league average sits far left of every dumbbell; drawing it as a
-    # line left most of the plot empty, so it is a note at the left edge.
-    note(f, 0, 1.0, f"← {LEAGUES[lg]} average: {avg:.2f} per 100, off this scale",
-         color=GREY, xanchor="left", xref="paper", yref="paper", yanchor="top")
+    # The league average sits far left of every dumbbell, off this scale. It
+    # is named in the x-axis title (no text inside the plot to collide).
+    xt = f"Kills per 100 opponent possessions<br>({LEAGUES[lg]} average {avg:.2f}, off this scale)"
     worst = int(top["stop_rank"].max())
     f.update_layout(**base_layout(
         f"The {top.height} best NBA kill rates all come from top-{worst} stop rates "
-        f"(of {n} team-seasons)", "Kills per 100 opponent possessions", "", height=470))
+        f"(of {n} team-seasons)", xt, "", height=490))
     xs = top["kill_rate"].to_list() + top["exp_rate"].to_list()
     f.update_xaxes(range=[min(xs) - 0.1, max(xs) + 0.1])
-    f.update_layout(margin=dict(l=210, r=30, t=70, b=60))
+    f.update_layout(margin=dict(l=210, r=30, t=70, b=90))
     return f
 
 

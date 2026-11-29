@@ -37,8 +37,11 @@ Data sources and licenses: `DATA_SOURCES.md`. Raw rows stay local.
   languages (brute-force enumeration for both DPs), `output/` committed,
   `run_checks.sh` as the gate. Python uses polars and plotly; the shared venv
   is `../.venv`.
-- Python and R agree on every reconciled cell within 1e-9: methods are exact
-  DPs, no simulation.
+- R/kills.R starts from the raw files (archive tar.xz, live builds as
+  stored), never from anything Python wrote. Python and R agree on every
+  computed cell within 1e-9 (exact DPs); bootstrap interval endpoints in
+  `output/intervals.csv` agree within the tolerance in
+  `python/03_reconcile.py`.
 - Streak tests that condition on an observed count use the permutation
   baseline, never a plug-in rate (`docs/design.md`, decision 6).
 - README results are generated (`python/05_report.py`); never type a number

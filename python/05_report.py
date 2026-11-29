@@ -32,6 +32,16 @@ def results() -> str:
     rec = pl.read_csv(OUT / "records.csv")
     srec = pl.read_csv(OUT / "season_records.csv")
     lead = pl.read_csv(OUT / "leaders.csv")
+    sens = pl.read_csv(OUT / "sensitivity.csv")
+    pos = pl.read_csv(OUT / "period_position.csv")
+    heave = {r["league"]: r for r in pl.read_csv(OUT / "heave_effect.csv").iter_rows(named=True)}
+    fit = {r["league"]: r for r in pl.read_csv(OUT / "stop_fit.csv").iter_rows(named=True)}
+    iv = pl.read_csv(OUT / "intervals.csv")
+    ci = {(r["league"], r["quantity"], r["rank"]): r for r in iv.iter_rows(named=True)}
+
+    def sv(lg: str, spec: str, seasons: str = "all") -> dict:
+        return sens.filter((pl.col("league") == lg) & (pl.col("spec") == spec)
+                           & (pl.col("seasons") == seasons)).row(0, named=True)
     v = va.group_by("league").agg(pl.col("games", "games_ok", "possessions").sum(),
                                   pl.col("points_captured").min().alias("worst"))
     vv = {r["league"]: r for r in v.iter_rows(named=True)}
@@ -49,7 +59,11 @@ def results() -> str:
         f"{math.floor(min(vv['nba']['worst'], vv['wnba']['worst']) * 1e4) / 100:.2f}% of every "
         "season's points (rounded down, since it is a floor); the rest are "
         "free throws that belong to no possession (technicals, a period's first second). "
-        "Every table is computed in Python and again in R, and the two agree on every cell.",
+        "Every table is computed in Python and again in R. R starts from the same raw files "
+        "as Python (the archive's downloads and the live builds as stored), not from anything "
+        "Python wrote, and the two agree on every cell within 1e-9; bootstrap interval ends, "
+        "which cannot match draw for draw, agree within a stated tolerance "
+        "(`python/03_reconcile.py`).",
         "",
         "**Two possession sources.** "
         + " and ".join(f"{LEAGUE[r['league']]} {r['season']}" for r in live.iter_rows(named=True))
@@ -87,39 +101,127 @@ def results() -> str:
             f"{cur['kill_rate']:.2f} ({cur['kill_rate'] - prev['kill_rate']:+.2f}), against a builder "
             f"difference of at most {bias:.3f} on the overlap seasons; points per 100 opponent "
             f"possessions went from {pp[0]:.1f} to {pp[1]:.1f}.")
+    arch_va = va.filter(pl.col("source") == "archive")
     lines += [
+        "",
+        "Those drops are large next to the builder difference but not next to ordinary "
+        "change: from one archive season to the next, the league kill rate has moved by up to "
+        f"{fit['nba']['max_season_change']:.2f} per 100 in the NBA and "
+        f"{fit['wnba']['max_season_change']:.2f} in the WNBA (median moves "
+        f"{fit['nba']['median_season_change']:.2f} and {fit['wnba']['median_season_change']:.2f}). "
+        "WNBA 2026 also had "
+        f"{ls.filter((pl.col('league') == 'wnba') & (pl.col('year') == 2026))['teams'].item()} teams, "
+        f"against {ls.filter((pl.col('league') == 'wnba') & (pl.col('year') == 2025))['teams'].item()} "
+        "in 2025.",
+        "",
+        "Stop order is less settled than rates in the newest seasons. On the overlap seasons, "
+        "the corrected builds move the league-season streakiness z (section 1) away from the "
+        "archive's: "
+        + ", ".join(f"{LEAGUE[r['league']]} {r['season']} from {r['z_archive']:+.2f} to {r['z_live']:+.2f}"
+                    for r in sc.filter(pl.col("corrected")).sort("league", "year").iter_rows(named=True))
+        + ". So a newest-season z carries about that much builder uncertainty. Points also "
+        "match less often there: "
+        + " and ".join(f"{r['team_games_exact']:.1%} of {LEAGUE[r['league']]} {r['season']} team-games"
+                       for r in live.iter_rows(named=True))
+        + " have possession points equal to their scored points, against at least "
+        + " and ".join(f"{arch_va.filter(pl.col('league') == lg)['team_games_exact'].min():.1%}"
+                       for lg in LEAGUE)
+        + " in the archive seasons (NBA and WNBA).",
+
         "",
         "### 1. What a kill measures beyond the stop rate",
         "",
         "Across team-seasons, the correlation between stop rate and kill rate is "
         f"{s['nba']['corr_stop_kill']:.3f} in the NBA and {s['wnba']['corr_stop_kill']:.3f} in "
         f"the WNBA: stop rate alone explains {s['nba']['r2_stop_kill']:.0%} and "
-        f"{s['wnba']['r2_stop_kill']:.0%} of the variation in kill rate.",
+        f"{s['wnba']['r2_stop_kill']:.0%} of the variation in kill rate. With whole seasons "
+        "resampled (team-seasons in a season share a league environment), the 95% intervals "
+        f"for the correlation are {ci[('nba', 'corr_stop_kill', None)]['lo']:.3f} to "
+        f"{ci[('nba', 'corr_stop_kill', None)]['hi']:.3f} and "
+        f"{ci[('wnba', 'corr_stop_kill', None)]['lo']:.3f} to "
+        f"{ci[('wnba', 'corr_stop_kill', None)]['hi']:.3f}.",
+        "",
+        "What stop rate leaves unexplained is about what the order of stops alone would "
+        "produce. After a straight-line fit on stop rate, the variance left in team kill rates "
+        f"is {fit['nba']['resid_var']:.4f} (NBA) and {fit['wnba']['resid_var']:.4f} (WNBA); the "
+        "average variance a team-season's kill rate has from the random order of its own stops "
+        f"is {fit['nba']['order_var_mean']:.4f} and {fit['wnba']['order_var_mean']:.4f}.",
         "",
         "The sharper test holds each game's stops fixed and asks whether they cluster: "
         "against every ordering of a game's own stops being equally likely, how many kills "
         "should a team have had? (This baseline already absorbs opponent strength, pace, and "
         "blowouts, because it keeps each game's stop count.)",
         "",
-        "| League | Team-seasons | Kills | Excess over random order | z | Team-seasons with abs(z) > 1.96 |",
-        "|---|---|---|---|---|---|",
+        "| League | Team-seasons | Kills | Excess over random order | 95% interval | z | Team-seasons with abs(z) > 1.96 |",
+        "|---|---|---|---|---|---|---|",
     ]
     for lg in LEAGUE:
         r = s[lg]
+        c = sv(lg, "carry")
         lines.append(f"| {LEAGUE[lg]} | {r['team_seasons']} | {r['kills']:,} | "
                      f"{r['excess_game']:+,.0f} ({r['excess_game'] / r['kills']:+.2%}) | "
+                     f"{c['excess_lo']:+,.0f} to {c['excess_hi']:+,.0f} | "
                      f"{r['z_game']:+.2f} | {r['share_abs_z_over_1_96']:.1%} |")
     nseas = ls.filter(pl.col("league") == "nba")
     neg = nseas.filter(pl.col("z_game") < 0).height
     lines += [
         "",
+        "The interval is the excess plus or minus 1.96 standard deviations of the "
+        "random-order kill count; games are independent under that baseline, so the unit is "
+        "the game.",
+        "",
         f"About 5% of team-seasons would pass 1.96 by chance alone; "
         f"{s['nba']['share_abs_z_over_1_96']:.1%} and {s['wnba']['share_abs_z_over_1_96']:.1%} "
-        "do. So no team's defense strings its stops together more than its stop rate "
-        f"implies. The WNBA's pooled count sits at chance (z {s['wnba']['z_game']:+.2f}). The "
-        f"NBA's is slightly below it (z {s['nba']['z_game']:+.2f}; {neg} of {nseas.height} "
-        "seasons below zero): stops alternate with scores a little more often than random "
-        "order would give, by a fraction of a percent. The cause is not tested here.",
+        "do. Under this definition, no team's defense strings its stops together more than "
+        "its stop rate implies. The WNBA's pooled count is not distinguishable from random "
+        f"order (z {s['wnba']['z_game']:+.2f}). The NBA's is slightly below it "
+        f"(z {s['nba']['z_game']:+.2f}; {neg} of {nseas.height} seasons below zero), and its "
+        "interval just reaches zero. Without the newest season, which comes from the second "
+        f"possession source, the NBA excess is {sv('nba', 'carry', 'archive')['excess']:+,.0f} "
+        f"({sv('nba', 'carry', 'archive')['excess_lo']:+,.0f} to "
+        f"{sv('nba', 'carry', 'archive')['excess_hi']:+,.0f}), z "
+        f"{sv('nba', 'carry', 'archive')['z']:+.2f}, and the WNBA's is "
+        f"{sv('wnba', 'carry', 'archive')['excess']:+,.0f}, z {sv('wnba', 'carry', 'archive')['z']:+.2f}. "
+        "The cause of the small NBA deficit is not tested here, and the next table shows it "
+        "depends on how period ends are handled.",
+        "",
+        "**Period ends.** The random-order baseline treats every possession in a game as "
+        "interchangeable. Period ends are not. Stop rate by a possession's place in its period "
+        "(every season pooled; the last possession of a period is often a heave, and the one "
+        "before it is often a quick shot taken to get the period's last possession):",
+        "",
+        "| League | First of period | Middle | Second to last | Last of period |",
+        "|---|---|---|---|---|",
+    ]
+    for lg in LEAGUE:
+        pr = {r["position"]: r["stop_rate"] for r in pos.filter(pl.col("league") == lg).iter_rows(named=True)}
+        lines.append(f"| {LEAGUE[lg]} | {pr['first']:.1%} | {pr['middle']:.1%} | "
+                     f"{pr['second_to_last']:.1%} | {pr['last']:.1%} |")
+    spec_name = {"carry": "Published: streaks carry across periods; stops shuffled within the game",
+                 "drop_last": "Each period's last possession dropped first; stops shuffled within the game",
+                 "reset": "Streaks reset at each period; stops shuffled within the period"}
+    lines += [
+        "",
+        "Two other reasonable definitions of the test, each with its own exact baseline "
+        "(`python/08_robustness.py`), give different signs:",
+        "",
+        "| Definition | NBA excess | NBA z | WNBA excess | WNBA z |",
+        "|---|---|---|---|---|",
+    ]
+    for sp in spec_name:
+        a, b = sv("nba", sp), sv("wnba", sp)
+        lines.append(f"| {spec_name[sp]} | {a['excess']:+,.0f} ({a['excess_share']:+.2%}) | {a['z']:+.2f} | "
+                     f"{b['excess']:+,.0f} ({b['excess_share']:+.2%}) | {b['z']:+.2f} |")
+    big = sens.filter(pl.col("seasons") == "all")["excess_share"].abs().max()
+    nz = sens.filter((pl.col("league") == "nba") & (pl.col("seasons") == "all"))["z"]
+    lines += [
+        "",
+        f"Under every definition, order changes a league's kill total by {big:.2%} or less, so "
+        "the size of the effect is settled: a kill rate is a stop rate in different units. Its "
+        "sign and significance are not. The NBA z runs from "
+        f"{nz.min():+.2f} to {nz.max():+.2f} depending on a choice about period ends that this "
+        "data cannot settle, and three definitions were looked at, not one fixed in advance. "
+        "Why the sign flips is not tested here.",
         "",
         "![Kill rate against stop rate](figures/fig1_kill_vs_stop_py.png)",
         "",
@@ -127,20 +229,66 @@ def results() -> str:
         "",
         "### 2. Best kill rates",
         "",
-        "Kills per 100 opponent possessions; z is the same rate against that league-season's "
-        "teams, and the last column is the team-season's own streakiness z (near zero means "
-        "the kills came from the stop rate):",
+        "Kills per 100 opponent possessions, with a 95% interval from resampling that "
+        "team-season's games; z is the same rate against that league-season's teams, and the "
+        "last column is the team-season's own streakiness z (near zero means the kills came "
+        "from the stop rate):",
         "",
     ]
     for lg in LEAGUE:
         t = lead.filter((pl.col("league") == lg) & (pl.col("ranked_by") == "kill_rate")).sort("rank").head(10)
         lines += [f"**{LEAGUE[lg]}**", "",
-                  "| Rank | Season | Team | Kills per 100 | z in season | Stop rate | Streakiness z |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| Rank | Season | Team | Kills per 100 | 95% interval | z in season | Stop rate | Streakiness z |",
+                  "|---|---|---|---|---|---|---|---|"]
         for r in t.iter_rows(named=True):
+            c = ci[(lg, "kill_rate", r["rank"])]
             lines.append(f"| {r['rank']} | {r['season']} | {r['team']} | {r['kill_rate']:.2f} | "
+                         f"{c['lo']:.2f} to {c['hi']:.2f} | "
                          f"{r['kill_rate_z']:.2f} | {r['stop_rate']:.1%} | {r['z_game']:+.2f} |")
         lines.append("")
+    top_iv = iv.filter(pl.col("quantity") == "kill_rate")
+    n10 = lead.filter((pl.col("league") == "nba") & (pl.col("ranked_by") == "kill_rate")).sort("rank")
+    y03 = ls.filter((pl.col("league") == "nba") & (pl.col("year") == 2003)).row(0, named=True)
+    overlap = all(top_iv.filter(pl.col("league") == lg)["lo"].max()
+                  < top_iv.filter(pl.col("league") == lg)["hi"].min() for lg in LEAGUE)
+    lines += [
+        ("Every top-10 interval overlaps every other in its league, so the order of the ranks "
+         "is mostly noise: " if overlap else "Some top-10 intervals do not overlap, but most "
+         "neighboring ranks are within noise: ") + "NBA ranks 2 to 10 run from "
+        f"{n10['kill_rate'][1]:.2f} to {n10['kill_rate'][9]:.2f}, and stop order alone gives each "
+        f"top-10 kill rate a standard deviation of {top_iv['order_sd'].min():.2f} to "
+        f"{top_iv['order_sd'].max():.2f} per 100. Raw rates also favor high-stop eras: the NBA's "
+        f"{y03['season']} league kill rate was {y03['kill_rate']:.2f}, against "
+        f"{fit['nba']['pooled_kill_rate']:.2f} for every season pooled. Ranked against their own "
+        "season instead (z in season):",
+        "",
+    ]
+    for lg in LEAGUE:
+        t = lead.filter((pl.col("league") == lg) & (pl.col("ranked_by") == "kill_rate_z")).sort("rank").head(5)
+        lines += [f"**{LEAGUE[lg]}, within season**", "",
+                  "| Rank | Season | Team | z in season | Kills per 100 | Stop rate | Streakiness z |",
+                  "|---|---|---|---|---|---|---|"]
+        for r in t.iter_rows(named=True):
+            lines.append(f"| {r['rank']} | {r['season']} | {r['team']} | {r['kill_rate_z']:.2f} | "
+                         f"{r['kill_rate']:.2f} | {r['stop_rate']:.1%} | {r['z_game']:+.2f} |")
+        lines.append("")
+    lines += [
+        "**Heaves.** Every possession counts, including end-of-period heaves. Dropping each "
+        "period's last possession lowers team kill rates (per 100 of the possessions left) by "
+        f"{heave['nba']['mean_drop']:.2f} on average in the NBA, with a spread of "
+        f"{heave['nba']['sd_drop']:.2f} across teams (range {heave['nba']['min_drop']:+.2f} to "
+        f"{heave['nba']['max_drop']:+.2f}), and by {heave['wnba']['mean_drop']:.2f} in the WNBA "
+        f"(spread {heave['wnba']['sd_drop']:.2f}, range {heave['wnba']['min_drop']:+.2f} to "
+        f"{heave['wnba']['max_drop']:+.2f}). Team rates with and without them correlate at "
+        f"{heave['nba']['corr_rates']:.3f} and {heave['wnba']['corr_rates']:.3f}; "
+        f"{heave['nba']['top10_kept']} and {heave['wnba']['top10_kept']} of each league's top 10 "
+        "stay in the top 10, and "
+        + ("the leader does not change in either league. "
+           if heave["nba"]["leader_same"] and heave["wnba"]["leader_same"]
+           else "the leader changes in at least one league. ")
+        + "Heaves add kills roughly evenly across teams, not exactly evenly.",
+        "",
+    ]
     lines += ["### 3. The stop-streak record book", "",
               "Longest runs of opponent possessions without a point (a streak carries across "
               "quarters and ends at the final buzzer); the margin is the defense's when the "

@@ -31,7 +31,11 @@ echo "=== examples: the story's strip, record game, and random-order distributio
 $PY -I python/07_examples.py --check | tail -1
 
 echo
-echo "=== reconciliation: R vs Python, every table ==="
+echo "=== robustness: period ends, test definitions, intervals ==="
+$PY -I python/08_robustness.py --check | tail -1
+
+echo
+echo "=== reconciliation: R (from the raw files) vs Python, every table ==="
 Rscript R/kills.R >/dev/null
 $PY -I python/03_reconcile.py | tail -1
 

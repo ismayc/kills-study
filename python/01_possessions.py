@@ -4,9 +4,10 @@ The archive supplies every season but NBA 2025-26 and WNBA 2026, which come
 from playbyplay-study's live builds with the corrections in python/lib.py.
 
 Writes (local, gitignored):
-  data/raw_possessions/<league>_<year>.parquet  the source's possession rows
-                                                as read (R reads these)
   data/possessions/<league>_<year>.parquet      typed possessions with pts
+R/kills.R does not read these: it starts again from the archive's tar.xz
+files and the live builds as stored (changed November 28, 2026; before that
+it read a copy of the rows this script had read).
 Writes (committed): output/validation.csv, one row per league-season:
   source (archive or live), games, possessions, abbr_unmatched, points_captured (share of all scored
   points assigned to a possession), team_games_exact (share of team-games
@@ -26,7 +27,6 @@ import polars as pl
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lib  # noqa: E402
 
-RAW = lib.ROOT / "data" / "raw_possessions"
 POSS = lib.ROOT / "data" / "possessions"
 VALID = lib.ROOT / "output" / "validation.csv"
 EV_COLS = ["gameId", "seq", "period", "secs_left", "actionType", "location",
@@ -50,9 +50,7 @@ def season(league: str, year: int, write: bool) -> dict:
     got = out.group_by("gameId", team="off").agg(pts=pl.col("pts").sum())
     cmp = tot.join(got, on=["gameId", "team"], how="left").with_columns(pl.col("pts").fill_null(0))
     if write:
-        RAW.mkdir(parents=True, exist_ok=True)
         POSS.mkdir(parents=True, exist_ok=True)
-        raw.write_parquet(RAW / f"{league}_{year}.parquet")
         out.write_parquet(POSS / f"{league}_{year}.parquet")
     return {"league": league, "year": year,
             "season": lib.pbp_history.season_label(league, year), "source": lib.source(league, year),

@@ -30,7 +30,7 @@ licenses: `DATA_SOURCES.md`. Family page: https://ismayc.github.io/kills-study/
 ## Results
 
 <!-- gen:results -->
-Coverage: 31,197 NBA games (2000-01 to 2025-26) and 3,880 WNBA games (2009 to 2026), 6,543,543 possessions, every game whose score passes the shared layer's checks (12 such games are missing from the possession sources). Possession points capture at least 99.85% of every season's points (rounded down, since it is a floor); the rest are free throws that belong to no possession (technicals, a period's first second). Every table is computed in Python and again in R, and the two agree on every cell.
+Coverage: 31,197 NBA games (2000-01 to 2025-26) and 3,880 WNBA games (2009 to 2026), 6,543,543 possessions, every game whose score passes the shared layer's checks (12 such games are missing from the possession sources). Possession points capture at least 99.85% of every season's points (rounded down, since it is a floor); the rest are free throws that belong to no possession (technicals, a period's first second). Every table is computed in Python and again in R. R starts from the same raw files as Python (the archive's downloads and the live builds as stored), not from anything Python wrote, and the two agree on every cell within 1e-9; bootstrap interval ends, which cannot match draw for draw, agree within a stated tolerance (`python/03_reconcile.py`).
 
 **Two possession sources.** NBA 2025-26 and WNBA 2026 are not in the pbpstats archive and come from playbyplay-study's live-feed builds, corrected two ways (empty end-of-period stubs dropped; each period-start possession given to the team that first shoots or turns it over). On the four seasons both sources cover, the corrected builds reproduce the archive's team kill rates:
 
@@ -50,18 +50,43 @@ Uncorrected, the builds would add about 0.40 kills per 100 to every team, a fals
 - NBA 2025-26: kills per 100 went from 6.75 to 6.51 (-0.25), against a builder difference of at most 0.029 on the overlap seasons; points per 100 opponent possessions went from 114.8 to 116.2.
 - WNBA 2026: kills per 100 went from 8.01 to 7.33 (-0.67), against a builder difference of at most 0.022 on the overlap seasons; points per 100 opponent possessions went from 104.5 to 108.9.
 
+Those drops are large next to the builder difference but not next to ordinary change: from one archive season to the next, the league kill rate has moved by up to 0.52 per 100 in the NBA and 0.81 in the WNBA (median moves 0.13 and 0.24). WNBA 2026 also had 15 teams, against 13 in 2025.
+
+Stop order is less settled than rates in the newest seasons. On the overlap seasons, the corrected builds move the league-season streakiness z (section 1) away from the archive's: NBA 2023-24 from -1.99 to -0.83, NBA 2024-25 from +0.62 to +1.64, WNBA 2024 from -1.07 to -0.61, WNBA 2025 from +1.08 to +1.86. So a newest-season z carries about that much builder uncertainty. Points also match less often there: 91.3% of NBA 2025-26 team-games and 90.6% of WNBA 2026 team-games have possession points equal to their scored points, against at least 93.3% and 93.1% in the archive seasons (NBA and WNBA).
+
 ### 1. What a kill measures beyond the stop rate
 
-Across team-seasons, the correlation between stop rate and kill rate is 0.948 in the NBA and 0.929 in the WNBA: stop rate alone explains 90% and 86% of the variation in kill rate.
+Across team-seasons, the correlation between stop rate and kill rate is 0.948 in the NBA and 0.929 in the WNBA: stop rate alone explains 90% and 86% of the variation in kill rate. With whole seasons resampled (team-seasons in a season share a league environment), the 95% intervals for the correlation are 0.938 to 0.955 and 0.910 to 0.944.
+
+What stop rate leaves unexplained is about what the order of stops alone would produce. After a straight-line fit on stop rate, the variance left in team kill rates is 0.0294 (NBA) and 0.0800 (WNBA); the average variance a team-season's kill rate has from the random order of its own stops is 0.0282 and 0.0815.
 
 The sharper test holds each game's stops fixed and asks whether they cluster: against every ordering of a game's own stops being equally likely, how many kills should a team have had? (This baseline already absorbs opponent strength, pace, and blowouts, because it keeps each game's stop count.)
 
-| League | Team-seasons | Kills | Excess over random order | z | Team-seasons with abs(z) > 1.96 |
-|---|---|---|---|---|---|
-| NBA | 776 | 407,654 | -661 (-0.16%) | -1.85 | 5.5% |
-| WNBA | 221 | 48,310 | +96 (+0.20%) | +0.83 | 4.5% |
+| League | Team-seasons | Kills | Excess over random order | 95% interval | z | Team-seasons with abs(z) > 1.96 |
+|---|---|---|---|---|---|---|
+| NBA | 776 | 407,654 | -661 (-0.16%) | -1,360 to +38 | -1.85 | 5.5% |
+| WNBA | 221 | 48,310 | +96 (+0.20%) | -131 to +323 | +0.83 | 4.5% |
 
-About 5% of team-seasons would pass 1.96 by chance alone; 5.5% and 4.5% do. So no team's defense strings its stops together more than its stop rate implies. The WNBA's pooled count sits at chance (z +0.83). The NBA's is slightly below it (z -1.85; 18 of 26 seasons below zero): stops alternate with scores a little more often than random order would give, by a fraction of a percent. The cause is not tested here.
+The interval is the excess plus or minus 1.96 standard deviations of the random-order kill count; games are independent under that baseline, so the unit is the game.
+
+About 5% of team-seasons would pass 1.96 by chance alone; 5.5% and 4.5% do. Under this definition, no team's defense strings its stops together more than its stop rate implies. The WNBA's pooled count is not distinguishable from random order (z +0.83). The NBA's is slightly below it (z -1.85; 18 of 26 seasons below zero), and its interval just reaches zero. Without the newest season, which comes from the second possession source, the NBA excess is -767 (-1,452 to -83), z -2.20, and the WNBA's is +66, z +0.59. The cause of the small NBA deficit is not tested here, and the next table shows it depends on how period ends are handled.
+
+**Period ends.** The random-order baseline treats every possession in a game as interchangeable. Period ends are not. Stop rate by a possession's place in its period (every season pooled; the last possession of a period is often a heave, and the one before it is often a quick shot taken to get the period's last possession):
+
+| League | First of period | Middle | Second to last | Last of period |
+|---|---|---|---|---|
+| NBA | 53.9% | 49.1% | 44.2% | 72.1% |
+| WNBA | 56.3% | 52.0% | 46.3% | 75.6% |
+
+Two other reasonable definitions of the test, each with its own exact baseline (`python/08_robustness.py`), give different signs:
+
+| Definition | NBA excess | NBA z | WNBA excess | WNBA z |
+|---|---|---|---|---|
+| Published: streaks carry across periods; stops shuffled within the game | -661 (-0.16%) | -1.85 | +96 (+0.20%) | +0.83 |
+| Each period's last possession dropped first; stops shuffled within the game | +1,605 (+0.41%) | +4.56 | +474 (+1.03%) | +4.16 |
+| Streaks reset at each period; stops shuffled within the period | -5,147 (-1.34%) | -14.59 | -619 (-1.37%) | -5.40 |
+
+Under every definition, order changes a league's kill total by 1.37% or less, so the size of the effect is settled: a kill rate is a stop rate in different units. Its sign and significance are not. The NBA z runs from -14.59 to +4.56 depending on a choice about period ends that this data cannot settle, and three definitions were looked at, not one fixed in advance. Why the sign flips is not tested here.
 
 ![Kill rate against stop rate](figures/fig1_kill_vs_stop_py.png)
 
@@ -69,37 +94,61 @@ About 5% of team-seasons would pass 1.96 by chance alone; 5.5% and 4.5% do. So n
 
 ### 2. Best kill rates
 
-Kills per 100 opponent possessions; z is the same rate against that league-season's teams, and the last column is the team-season's own streakiness z (near zero means the kills came from the stop rate):
+Kills per 100 opponent possessions, with a 95% interval from resampling that team-season's games; z is the same rate against that league-season's teams, and the last column is the team-season's own streakiness z (near zero means the kills came from the stop rate):
 
 **NBA**
 
-| Rank | Season | Team | Kills per 100 | z in season | Stop rate | Streakiness z |
-|---|---|---|---|---|---|---|
-| 1 | 2019-20 | MIL | 8.60 | 2.60 | 54.6% | -0.73 |
-| 2 | 2000-01 | SAS | 8.43 | 2.29 | 52.7% | +2.66 |
-| 3 | 2011-12 | BOS | 8.28 | 2.02 | 52.7% | +1.38 |
-| 4 | 2003-04 | DET | 8.25 | 1.89 | 53.8% | -0.78 |
-| 5 | 2003-04 | SAS | 8.23 | 1.86 | 54.1% | -1.44 |
-| 6 | 2003-04 | NJN | 8.21 | 1.82 | 53.1% | +0.38 |
-| 7 | 2003-04 | IND | 8.20 | 1.79 | 52.7% | +1.31 |
-| 8 | 2015-16 | SAS | 8.13 | 2.34 | 53.4% | -0.55 |
-| 9 | 2000-01 | PHI | 8.13 | 1.78 | 52.8% | +0.70 |
-| 10 | 2012-13 | IND | 8.12 | 2.25 | 52.6% | +1.08 |
+| Rank | Season | Team | Kills per 100 | 95% interval | z in season | Stop rate | Streakiness z |
+|---|---|---|---|---|---|---|---|
+| 1 | 2019-20 | MIL | 8.60 | 8.07 to 9.13 | 2.60 | 54.6% | -0.73 |
+| 2 | 2000-01 | SAS | 8.43 | 7.87 to 8.99 | 2.29 | 52.7% | +2.66 |
+| 3 | 2011-12 | BOS | 8.28 | 7.66 to 8.93 | 2.02 | 52.7% | +1.38 |
+| 4 | 2003-04 | DET | 8.25 | 7.67 to 8.86 | 1.89 | 53.8% | -0.78 |
+| 5 | 2003-04 | SAS | 8.23 | 7.72 to 8.74 | 1.86 | 54.1% | -1.44 |
+| 6 | 2003-04 | NJN | 8.21 | 7.69 to 8.72 | 1.82 | 53.1% | +0.38 |
+| 7 | 2003-04 | IND | 8.20 | 7.70 to 8.68 | 1.79 | 52.7% | +1.31 |
+| 8 | 2015-16 | SAS | 8.13 | 7.63 to 8.64 | 2.34 | 53.4% | -0.55 |
+| 9 | 2000-01 | PHI | 8.13 | 7.63 to 8.61 | 1.78 | 52.8% | +0.70 |
+| 10 | 2012-13 | IND | 8.12 | 7.64 to 8.59 | 2.25 | 52.6% | +1.08 |
 
 **WNBA**
 
-| Rank | Season | Team | Kills per 100 | z in season | Stop rate | Streakiness z |
+| Rank | Season | Team | Kills per 100 | 95% interval | z in season | Stop rate | Streakiness z |
+|---|---|---|---|---|---|---|---|
+| 1 | 2021 | CON | 9.88 | 9.14 to 10.59 | 2.00 | 57.2% | +0.73 |
+| 2 | 2012 | ATL | 9.31 | 8.43 to 10.17 | 1.38 | 55.8% | +0.53 |
+| 3 | 2021 | MIN | 9.28 | 8.44 to 10.19 | 1.28 | 55.3% | +1.20 |
+| 4 | 2024 | CON | 9.28 | 8.50 to 10.12 | 1.28 | 56.1% | +0.29 |
+| 5 | 2012 | LAS | 9.25 | 8.52 to 10.00 | 1.29 | 53.8% | +3.03 |
+| 6 | 2011 | MIN | 9.19 | 8.14 to 10.25 | 1.38 | 55.6% | +0.40 |
+| 7 | 2022 | CON | 9.17 | 8.30 to 10.09 | 1.42 | 55.7% | +0.24 |
+| 8 | 2020 | SEA | 9.16 | 8.10 to 10.24 | 1.38 | 56.7% | -0.92 |
+| 9 | 2009 | IND | 9.15 | 8.22 to 10.06 | 1.30 | 55.1% | +0.95 |
+| 10 | 2024 | MIN | 9.14 | 8.29 to 9.97 | 1.13 | 56.0% | -0.20 |
+
+Every top-10 interval overlaps every other in its league, so the order of the ranks is mostly noise: NBA ranks 2 to 10 run from 8.43 to 8.12, and stop order alone gives each top-10 kill rate a standard deviation of 0.17 to 0.36 per 100. Raw rates also favor high-stop eras: the NBA's 2003-04 league kill rate was 7.22, against 6.87 for every season pooled. Ranked against their own season instead (z in season):
+
+**NBA, within season**
+
+| Rank | Season | Team | z in season | Kills per 100 | Stop rate | Streakiness z |
 |---|---|---|---|---|---|---|
-| 1 | 2021 | CON | 9.88 | 2.00 | 57.2% | +0.73 |
-| 2 | 2012 | ATL | 9.31 | 1.38 | 55.8% | +0.53 |
-| 3 | 2021 | MIN | 9.28 | 1.28 | 55.3% | +1.20 |
-| 4 | 2024 | CON | 9.28 | 1.28 | 56.1% | +0.29 |
-| 5 | 2012 | LAS | 9.25 | 1.29 | 53.8% | +3.03 |
-| 6 | 2011 | MIN | 9.19 | 1.38 | 55.6% | +0.40 |
-| 7 | 2022 | CON | 9.17 | 1.42 | 55.7% | +0.24 |
-| 8 | 2020 | SEA | 9.16 | 1.38 | 56.7% | -0.92 |
-| 9 | 2009 | IND | 9.15 | 1.30 | 55.1% | +0.95 |
-| 10 | 2024 | MIN | 9.14 | 1.13 | 56.0% | -0.20 |
+| 1 | 2024-25 | OKC | 2.84 | 8.08 | 52.2% | +1.64 |
+| 2 | 2019-20 | MIL | 2.60 | 8.60 | 54.6% | -0.73 |
+| 3 | 2015-16 | SAS | 2.34 | 8.13 | 53.4% | -0.55 |
+| 4 | 2006-07 | HOU | 2.31 | 7.86 | 51.8% | +1.13 |
+| 5 | 2000-01 | SAS | 2.29 | 8.43 | 52.7% | +2.66 |
+
+**WNBA, within season**
+
+| Rank | Season | Team | z in season | Kills per 100 | Stop rate | Streakiness z |
+|---|---|---|---|---|---|---|
+| 1 | 2026 | GSV | 2.07 | 8.97 | 54.6% | +1.24 |
+| 2 | 2018 | SEA | 2.03 | 8.75 | 53.6% | +1.57 |
+| 3 | 2021 | CON | 2.00 | 9.88 | 57.2% | +0.73 |
+| 4 | 2023 | LVA | 1.81 | 8.86 | 55.2% | -0.06 |
+| 5 | 2026 | WAS | 1.50 | 8.52 | 52.9% | +1.92 |
+
+**Heaves.** Every possession counts, including end-of-period heaves. Dropping each period's last possession lowers team kill rates (per 100 of the possessions left) by 0.13 on average in the NBA, with a spread of 0.07 across teams (range -0.11 to +0.35), and by 0.16 in the WNBA (spread 0.13, range -0.14 to +0.52). Team rates with and without them correlate at 0.992 and 0.987; 10 and 8 of each league's top 10 stay in the top 10, and the leader does not change in either league. Heaves add kills roughly evenly across teams, not exactly evenly.
 
 ### 3. The stop-streak record book
 
@@ -146,16 +195,22 @@ The longest streak of every season: `output/season_records.csv`; the top 25 per 
   and checked against the archive on four overlap seasons (the table in
   Results). Its team kill rates differ from the archive's by a few
   hundredths of a kill per 100 on average, so a change that small into the
-  newest season can be the builder rather than the game.
-- Every possession counts, including end-of-quarter heaves, which are nearly
-  always stops. That is how a broadcast would count, and it raises every
-  team's kills about equally.
+  newest season can be the builder rather than the game. The builders agree
+  less on stop order than on rates, so a newest-season streakiness z carries
+  more builder uncertainty (Results).
+- Every possession counts, including end-of-quarter heaves, which are mostly
+  stops. That is how a broadcast would count. Heaves raise team kill rates
+  roughly evenly, not exactly evenly (measured in Results).
 - Technical and away-from-play free throws that fall outside any possession
   are not counted against the defense; a possession on which the defense
   allows only such free throws is a stop.
 - The random-order baseline assumes stops are exchangeable within a game.
-  Possessions late in close games or in garbage time are not, which can push
-  the observed count either way; the study does not model that.
+  Period ends are not: the last possession of a period is a stop far more
+  often than others. The sign and significance of the streakiness test
+  depend on how they are handled, though its size does not (Results).
+  Possessions late in close games or in garbage time may not be either; the
+  study does not model that.
+- The study does not test whether kills predict winning beyond stop rate.
 - Margins in the record book come from summing possession points, so they can
   differ from the true score by an unassigned free throw.
 
@@ -168,9 +223,11 @@ downloaded by the same module.
 ```bash
 python python/01_possessions.py   # possessions with points, validation
 python python/02_kills.py         # kills, baselines, records, leaders
-Rscript R/kills.R                 # the same, independently, in R (~2 min)
-python python/03_reconcile.py     # Python against R, every cell
 python python/06_source_check.py  # live builds against the archive, four seasons
+python python/07_examples.py      # the story's example tables
+python python/08_robustness.py    # period ends, test definitions, intervals
+Rscript R/kills.R                 # all of it again in R, from the raw files (~3 min)
+python python/03_reconcile.py     # Python against R, every cell
 python python/04_figures.py       # figures/
 python python/05_report.py        # this README's results
 bash run_checks.sh                # every gate
