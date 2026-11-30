@@ -55,6 +55,21 @@
    }
   },
   {
+   "token": "1.37%",
+   "sign": "",
+   "before": " stops moves the kill total by",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": true
+  },
+  {
    "token": "90%",
    "sign": "",
    "before": "rate</div> <div class=\"value\">",
@@ -77,6 +92,62 @@
     "league": "wnba"
    },
    "column": "r2_stop_kill",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "88%",
+   "sign": "",
+   "before": " seasons, the #% intervals are",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "r2_stop_kill"
+   },
+   "column": "lo",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "91%",
+   "sign": "",
+   "before": "ns, the #% intervals are #% to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "r2_stop_kill"
+   },
+   "column": "hi",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "83%",
+   "sign": "",
+   "before": " #% intervals are #% to #% and",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "wnba",
+    "quantity": "r2_stop_kill"
+   },
+   "column": "lo",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "89%",
+   "sign": "",
+   "before": "tervals are #% to #% and #% to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "wnba",
+    "quantity": "r2_stop_kill"
+   },
+   "column": "hi",
    "scale": 100,
    "abs": false
   },
@@ -124,6 +195,77 @@
    "abs": true
   },
   {
+   "token": "1,360",
+   "sign": "",
+   "before": "wer than expected (#% interval",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_lo",
+   "scale": 1,
+   "abs": true
+  },
+  {
+   "token": "38",
+   "sign": "",
+   "before": "pected (#% interval # fewer to",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.85",
+   "sign": "-",
+   "before": "interval # fewer to # more), z",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.20%",
+   "sign": "+",
+   "before": " # fewer to # more), z # (WNBA",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "0.83",
+   "sign": "+",
+   "before": "er to # more), z # (WNBA #%, z",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
    "token": "8.60",
    "sign": "",
    "before": "rate</div> <div class=\"value\">",
@@ -156,6 +298,36 @@
      "league": "nba"
     }
    }
+  },
+  {
+   "token": "8.07",
+   "sign": "",
+   "before": "%). Resampling its games gives",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "kill_rate",
+    "rank": 1
+   },
+   "column": "lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "9.13",
+   "sign": "",
+   "before": "esampling its games gives # to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "kill_rate",
+    "rank": 1
+   },
+   "column": "hi",
+   "scale": 1,
+   "abs": false
   },
   {
    "token": "22",
@@ -374,6 +546,142 @@
    }
   },
   {
+   "token": "0.938",
+   "sign": "",
+   "before": "e correlation's #% interval is",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "corr_stop_kill"
+   },
+   "column": "lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.955",
+   "sign": "",
+   "before": "relation's #% interval is # to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "corr_stop_kill"
+   },
+   "column": "hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.910",
+   "sign": "",
+   "before": "erval is # to # in the NBA and",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "wnba",
+    "quantity": "corr_stop_kill"
+   },
+   "column": "lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.944",
+   "sign": "",
+   "before": " is # to # in the NBA and # to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "wnba",
+    "quantity": "corr_stop_kill"
+   },
+   "column": "hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.0294",
+   "sign": "",
+   "before": "nce left in team kill rates is",
+   "nth": 0,
+   "table": "output/stop_fit.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "resid_var",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.0800",
+   "sign": "",
+   "before": "kill rates is # in the NBA and",
+   "nth": 0,
+   "table": "output/stop_fit.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "resid_var",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.0282",
+   "sign": "",
+   "before": "ndom order of its own stops is",
+   "nth": 0,
+   "table": "output/stop_fit.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "order_var_mean",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.0815",
+   "sign": "",
+   "before": "rder of its own stops is # and",
+   "nth": 0,
+   "table": "output/stop_fit.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "order_var_mean",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "2.15",
+   "sign": "-",
+   "before": " stops give in random order (z",
+   "nth": 0,
+   "table": "output/team_seasons.csv",
+   "where": {
+    "season": "2023-24",
+    "team": "WAS"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "2.37",
+   "sign": "-",
+   "before": " give in random order (z # and",
+   "nth": 0,
+   "table": "output/team_seasons.csv",
+   "where": {
+    "season": "2014",
+    "team": "TUL"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
    "token": "776",
    "sign": "",
    "before": "-|---|---|---|---|---| | NBA |",
@@ -443,6 +751,101 @@
    }
   },
   {
+   "token": "1,360",
+   "sign": "-",
+   "before": "|---| | NBA | # | # | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "38",
+   "sign": "+",
+   "before": " | NBA | # | # | # (#%) | # to",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.85",
+   "sign": "-",
+   "before": "BA | # | # | # (#%) | # to # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "5.5%",
+   "sign": "",
+   "before": " # | # | # (#%) | # to # | # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "share_abs_z_over_1_96",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "221",
+   "sign": "",
+   "before": ") | # to # | # | #% | | WNBA |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "team_seasons",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "48,310",
+   "sign": "",
+   "before": "# to # | # | #% | | WNBA | # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "kills",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "96",
+   "sign": "+",
+   "before": " # | # | #% | | WNBA | # | # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "excess_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
    "token": "0.20%",
    "sign": "+",
    "before": " # | #% | | WNBA | # | # | # (",
@@ -471,6 +874,62 @@
      }
     ]
    }
+  },
+  {
+   "token": "131",
+   "sign": "-",
+   "before": "#% | | WNBA | # | # | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "323",
+   "sign": "+",
+   "before": "| WNBA | # | # | # (#%) | # to",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.83",
+   "sign": "+",
+   "before": "BA | # | # | # (#%) | # to # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "4.5%",
+   "sign": "",
+   "before": " # | # | # (#%) | # to # | # |",
+   "nth": 0,
+   "table": "output/summary.csv",
+   "where": {
+    "league": "wnba"
+   },
+   "column": "share_abs_z_over_1_96",
+   "scale": 100,
+   "abs": false
   },
   {
    "token": "5.5%",
@@ -763,6 +1222,499 @@
    }
   },
   {
+   "token": "767",
+   "sign": "-",
+   "before": "der (below), the NBA figure is",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "archive"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1,452",
+   "sign": "-",
+   "before": "e NBA figure is # (#% interval",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "archive"
+   },
+   "column": "excess_lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "83",
+   "sign": "-",
+   "before": " figure is # (#% interval # to",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "archive"
+   },
+   "column": "excess_hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "2.20",
+   "sign": "-",
+   "before": "e is # (#% interval # to #), z",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "archive"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "72.1%",
+   "sign": "",
+   "before": "ssession of a period is a stop",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "nba",
+    "position": "last"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "49.1%",
+   "sign": "",
+   "before": "e NBA (often a heave), against",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "nba",
+    "position": "middle"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "44.2%",
+   "sign": "",
+   "before": "od, and the one before it only",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "nba",
+    "position": "second_to_last"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "75.6%",
+   "sign": "",
+   "before": " WNBA shows the same pattern (",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "wnba",
+    "position": "last"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "52.0%",
+   "sign": "",
+   "before": "BA shows the same pattern (#%,",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "wnba",
+    "position": "middle"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "46.3%",
+   "sign": "",
+   "before": " the same pattern (#%, #%, and",
+   "nth": 0,
+   "table": "output/period_position.csv",
+   "where": {
+    "league": "wnba",
+    "position": "second_to_last"
+   },
+   "column": "stop_rate",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "661",
+   "sign": "-",
+   "before": "ops shuffled within the game |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.16%",
+   "sign": "-",
+   "before": "shuffled within the game | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "1.85",
+   "sign": "-",
+   "before": "led within the game | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "96",
+   "sign": "+",
+   "before": "within the game | # (#%) | # |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.20%",
+   "sign": "+",
+   "before": "in the game | # (#%) | # | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "0.83",
+   "sign": "+",
+   "before": "e game | # (#%) | # | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "carry",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1,605",
+   "sign": "+",
+   "before": "ast possession dropped first |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "0.41%",
+   "sign": "+",
+   "before": "possession dropped first | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "4.56",
+   "sign": "+",
+   "before": "ssion dropped first | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "474",
+   "sign": "+",
+   "before": "n dropped first | # (#%) | # |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.03%",
+   "sign": "+",
+   "before": "opped first | # (#%) | # | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "4.16",
+   "sign": "+",
+   "before": " first | # (#%) | # | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "5,147",
+   "sign": "-",
+   "before": "s shuffled within the period |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.34%",
+   "sign": "-",
+   "before": "uffled within the period | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "14.59",
+   "sign": "-",
+   "before": "d within the period | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "619",
+   "sign": "-",
+   "before": "thin the period | # (#%) | # |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.37%",
+   "sign": "-",
+   "before": " the period | # (#%) | # | # (",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": false
+  },
+  {
+   "token": "5.40",
+   "sign": "-",
+   "before": "period | # (#%) | # | # (#%) |",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "1.37%",
+   "sign": "",
+   "before": "anges a league's kill total by",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "wnba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "excess_share",
+   "scale": 100,
+   "abs": true
+  },
+  {
+   "token": "1.87%",
+   "sign": "",
+   "before": "ss, and the #% intervals reach",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {},
+   "column": "expr",
+   "scale": 100,
+   "abs": true,
+   "expr": {
+    "op": "/",
+    "args": [
+     {
+      "table": "output/sensitivity.csv",
+      "where": {
+       "league": "wnba",
+       "spec": "reset",
+       "seasons": "all"
+      },
+      "column": "excess_lo"
+     },
+     {
+      "table": "output/sensitivity.csv",
+      "where": {
+       "league": "wnba",
+       "spec": "reset",
+       "seasons": "all"
+      },
+      "column": "kills"
+     }
+    ]
+   }
+  },
+  {
+   "token": "14.59",
+   "sign": "-",
+   "before": "ot settle: the NBA z runs from",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "reset",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "4.56",
+   "sign": "+",
+   "before": "ttle: the NBA z runs from # to",
+   "nth": 0,
+   "table": "output/sensitivity.csv",
+   "where": {
+    "league": "nba",
+    "spec": "drop_last",
+    "seasons": "all"
+   },
+   "column": "z",
+   "scale": 1,
+   "abs": false
+  },
+  {
    "token": "2.46",
    "sign": "-",
    "before": "inus #; two NBA seasons, ## (z",
@@ -885,6 +1837,138 @@
     "league": "wnba"
    },
    "column": "z_game",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "7.22",
+   "sign": "",
+   "before": "high: its league kill rate was",
+   "nth": 0,
+   "table": "output/league_seasons.csv",
+   "where": {
+    "league": "nba",
+    "year": 2003
+   },
+   "column": "kill_rate",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "6.87",
+   "sign": "",
+   "before": " kill rate was # per # against",
+   "nth": 0,
+   "table": "output/stop_fit.csv",
+   "where": {
+    "league": "nba"
+   },
+   "column": "pooled_kill_rate",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "2.84",
+   "sign": "",
+   "before": "Oklahoma City leads the NBA (z",
+   "nth": 0,
+   "table": "output/leaders.csv",
+   "where": {
+    "ranked_by": "kill_rate_z",
+    "league": "nba",
+    "rank": 1
+   },
+   "column": "kill_rate_z",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "8.07",
+   "sign": "",
+   "before": "g #% intervals (Milwaukee's is",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "kill_rate",
+    "rank": 1
+   },
+   "column": "lo",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "9.13",
+   "sign": "",
+   "before": "intervals (Milwaukee's is # to",
+   "nth": 0,
+   "table": "output/intervals.csv",
+   "where": {
+    "league": "nba",
+    "quantity": "kill_rate",
+    "rank": 1
+   },
+   "column": "hi",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "2",
+   "sign": "",
+   "before": "waukee's is # to #), and ranks",
+   "nth": 0,
+   "table": "output/leaders.csv",
+   "where": {
+    "ranked_by": "kill_rate",
+    "league": "nba",
+    "rank": 2
+   },
+   "column": "rank",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "10",
+   "sign": "",
+   "before": "e's is # to #), and ranks # to",
+   "nth": 0,
+   "table": "output/leaders.csv",
+   "where": {
+    "ranked_by": "kill_rate",
+    "league": "nba",
+    "rank": 10
+   },
+   "column": "rank",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "8.43",
+   "sign": "",
+   "before": "and ranks # to # run only from",
+   "nth": 0,
+   "table": "output/leaders.csv",
+   "where": {
+    "ranked_by": "kill_rate",
+    "league": "nba",
+    "rank": 2
+   },
+   "column": "kill_rate",
+   "scale": 1,
+   "abs": false
+  },
+  {
+   "token": "8.12",
+   "sign": "",
+   "before": "anks # to # run only from # to",
+   "nth": 0,
+   "table": "output/leaders.csv",
+   "where": {
+    "ranked_by": "kill_rate",
+    "league": "nba",
+    "rank": 10
+   },
+   "column": "kill_rate",
    "scale": 1,
    "abs": false
   },
@@ -1967,1056 +3051,6 @@
    }
   },
   {
-   "token": "0.938",
-   "sign": "",
-   "before": "e correlation's #% interval is",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "corr_stop_kill"
-   },
-   "column": "lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.0294",
-   "sign": "",
-   "before": "nce left in team kill rates is",
-   "nth": 0,
-   "table": "output/stop_fit.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "resid_var",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.0282",
-   "sign": "",
-   "before": "ndom order of its own stops is",
-   "nth": 0,
-   "table": "output/stop_fit.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "order_var_mean",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "2.15",
-   "sign": "-",
-   "before": " stops give in random order (z",
-   "nth": 0,
-   "table": "output/team_seasons.csv",
-   "where": {
-    "season": "2023-24",
-    "team": "WAS"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "2.37",
-   "sign": "-",
-   "before": " give in random order (z # and",
-   "nth": 0,
-   "table": "output/team_seasons.csv",
-   "where": {
-    "season": "2014",
-    "team": "TUL"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "323",
-   "sign": "+",
-   "before": "| WNBA | # | # | # (#%) | # to",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "4.5%",
-   "sign": "",
-   "before": " # | # | # (#%) | # to # | # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "share_abs_z_over_1_96",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "2.20",
-   "sign": "-",
-   "before": "e is # (#% interval # to #), z",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "archive"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "661",
-   "sign": "-",
-   "before": "ops shuffled within the game |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1,605",
-   "sign": "+",
-   "before": "ast possession dropped first |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.37%",
-   "sign": "",
-   "before": " stops moves its kill count by",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": true
-  },
-  {
-   "token": "88%",
-   "sign": "",
-   "before": " seasons, the #% intervals are",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "r2_stop_kill"
-   },
-   "column": "lo",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "91%",
-   "sign": "",
-   "before": "ns, the #% intervals are #% to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "r2_stop_kill"
-   },
-   "column": "hi",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "83%",
-   "sign": "",
-   "before": " #% intervals are #% to #% and",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "wnba",
-    "quantity": "r2_stop_kill"
-   },
-   "column": "lo",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "89%",
-   "sign": "",
-   "before": "tervals are #% to #% and #% to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "wnba",
-    "quantity": "r2_stop_kill"
-   },
-   "column": "hi",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "1,360",
-   "sign": "",
-   "before": "wer than expected (#% interval",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_lo",
-   "scale": 1,
-   "abs": true
-  },
-  {
-   "token": "38",
-   "sign": "",
-   "before": "pected (#% interval # fewer to",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.85",
-   "sign": "-",
-   "before": "interval # fewer to # more), z",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.20%",
-   "sign": "+",
-   "before": " # fewer to # more), z # (WNBA",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "0.83",
-   "sign": "+",
-   "before": "er to # more), z # (WNBA #%, z",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "8.07",
-   "sign": "",
-   "before": "%). Resampling its games gives",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "kill_rate",
-    "rank": 1
-   },
-   "column": "lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "9.13",
-   "sign": "",
-   "before": "esampling its games gives # to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "kill_rate",
-    "rank": 1
-   },
-   "column": "hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.955",
-   "sign": "",
-   "before": "relation's #% interval is # to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "corr_stop_kill"
-   },
-   "column": "hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.910",
-   "sign": "",
-   "before": "erval is # to # in the NBA and",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "wnba",
-    "quantity": "corr_stop_kill"
-   },
-   "column": "lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.944",
-   "sign": "",
-   "before": " is # to # in the NBA and # to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "wnba",
-    "quantity": "corr_stop_kill"
-   },
-   "column": "hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.0800",
-   "sign": "",
-   "before": "kill rates is # in the NBA and",
-   "nth": 0,
-   "table": "output/stop_fit.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "resid_var",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.0815",
-   "sign": "",
-   "before": "rder of its own stops is # and",
-   "nth": 0,
-   "table": "output/stop_fit.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "order_var_mean",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1,360",
-   "sign": "-",
-   "before": "|---| | NBA | # | # | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "38",
-   "sign": "+",
-   "before": " | NBA | # | # | # (#%) | # to",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.85",
-   "sign": "-",
-   "before": "BA | # | # | # (#%) | # to # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "5.5%",
-   "sign": "",
-   "before": " # | # | # (#%) | # to # | # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "share_abs_z_over_1_96",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "221",
-   "sign": "",
-   "before": ") | # to # | # | #% | | WNBA |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "team_seasons",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "48,310",
-   "sign": "",
-   "before": "# to # | # | #% | | WNBA | # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "kills",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "96",
-   "sign": "+",
-   "before": " # | # | #% | | WNBA | # | # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "excess_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "131",
-   "sign": "-",
-   "before": "#% | | WNBA | # | # | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.83",
-   "sign": "+",
-   "before": "BA | # | # | # (#%) | # to # |",
-   "nth": 0,
-   "table": "output/summary.csv",
-   "where": {
-    "league": "wnba"
-   },
-   "column": "z_game",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "767",
-   "sign": "-",
-   "before": "der (below), the NBA figure is",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "archive"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1,452",
-   "sign": "-",
-   "before": "e NBA figure is # (#% interval",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "archive"
-   },
-   "column": "excess_lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "83",
-   "sign": "-",
-   "before": " figure is # (#% interval # to",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "archive"
-   },
-   "column": "excess_hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "72.1%",
-   "sign": "",
-   "before": "ssession of a period is a stop",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "nba",
-    "position": "last"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "49.1%",
-   "sign": "",
-   "before": "e NBA (often a heave), against",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "nba",
-    "position": "middle"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "44.2%",
-   "sign": "",
-   "before": "od, and the one before it only",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "nba",
-    "position": "second_to_last"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "75.6%",
-   "sign": "",
-   "before": " WNBA shows the same pattern (",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "wnba",
-    "position": "last"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "52.0%",
-   "sign": "",
-   "before": "BA shows the same pattern (#%,",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "wnba",
-    "position": "middle"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "46.3%",
-   "sign": "",
-   "before": " the same pattern (#%, #%, and",
-   "nth": 0,
-   "table": "output/period_position.csv",
-   "where": {
-    "league": "wnba",
-    "position": "second_to_last"
-   },
-   "column": "stop_rate",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "0.16%",
-   "sign": "-",
-   "before": "shuffled within the game | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "1.85",
-   "sign": "-",
-   "before": "led within the game | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "96",
-   "sign": "+",
-   "before": "within the game | # (#%) | # |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.20%",
-   "sign": "+",
-   "before": "in the game | # (#%) | # | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "0.83",
-   "sign": "+",
-   "before": "e game | # (#%) | # | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "carry",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "0.41%",
-   "sign": "+",
-   "before": "possession dropped first | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "4.56",
-   "sign": "+",
-   "before": "ssion dropped first | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "474",
-   "sign": "+",
-   "before": "n dropped first | # (#%) | # |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.03%",
-   "sign": "+",
-   "before": "opped first | # (#%) | # | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "4.16",
-   "sign": "+",
-   "before": " first | # (#%) | # | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "5,147",
-   "sign": "-",
-   "before": "s shuffled within the period |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.34%",
-   "sign": "-",
-   "before": "uffled within the period | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "14.59",
-   "sign": "-",
-   "before": "d within the period | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "619",
-   "sign": "-",
-   "before": "thin the period | # (#%) | # |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.37%",
-   "sign": "-",
-   "before": " the period | # (#%) | # | # (",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": false
-  },
-  {
-   "token": "5.40",
-   "sign": "-",
-   "before": "period | # (#%) | # | # (#%) |",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "1.37%",
-   "sign": "",
-   "before": "anges a league's kill total by",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
-   "scale": 100,
-   "abs": true
-  },
-  {
-   "token": "14.59",
-   "sign": "-",
-   "before": "ot settle: the NBA z runs from",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "4.56",
-   "sign": "+",
-   "before": "ttle: the NBA z runs from # to",
-   "nth": 0,
-   "table": "output/sensitivity.csv",
-   "where": {
-    "league": "nba",
-    "spec": "drop_last",
-    "seasons": "all"
-   },
-   "column": "z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "7.22",
-   "sign": "",
-   "before": "high: its league kill rate was",
-   "nth": 0,
-   "table": "output/league_seasons.csv",
-   "where": {
-    "league": "nba",
-    "year": 2003
-   },
-   "column": "kill_rate",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "6.87",
-   "sign": "",
-   "before": " kill rate was # per # against",
-   "nth": 0,
-   "table": "output/stop_fit.csv",
-   "where": {
-    "league": "nba"
-   },
-   "column": "pooled_kill_rate",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "2.84",
-   "sign": "",
-   "before": "Oklahoma City leads the NBA (z",
-   "nth": 0,
-   "table": "output/leaders.csv",
-   "where": {
-    "ranked_by": "kill_rate_z",
-    "league": "nba",
-    "rank": 1
-   },
-   "column": "kill_rate_z",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "8.07",
-   "sign": "",
-   "before": "g #% intervals (Milwaukee's is",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "kill_rate",
-    "rank": 1
-   },
-   "column": "lo",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "9.13",
-   "sign": "",
-   "before": "intervals (Milwaukee's is # to",
-   "nth": 0,
-   "table": "output/intervals.csv",
-   "where": {
-    "league": "nba",
-    "quantity": "kill_rate",
-    "rank": 1
-   },
-   "column": "hi",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "2",
-   "sign": "",
-   "before": "waukee's is # to #), and ranks",
-   "nth": 0,
-   "table": "output/leaders.csv",
-   "where": {
-    "ranked_by": "kill_rate",
-    "league": "nba",
-    "rank": 2
-   },
-   "column": "rank",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "10",
-   "sign": "",
-   "before": "e's is # to #), and ranks # to",
-   "nth": 0,
-   "table": "output/leaders.csv",
-   "where": {
-    "ranked_by": "kill_rate",
-    "league": "nba",
-    "rank": 10
-   },
-   "column": "rank",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "8.43",
-   "sign": "",
-   "before": "and ranks # to # run only from",
-   "nth": 0,
-   "table": "output/leaders.csv",
-   "where": {
-    "ranked_by": "kill_rate",
-    "league": "nba",
-    "rank": 2
-   },
-   "column": "kill_rate",
-   "scale": 1,
-   "abs": false
-  },
-  {
-   "token": "8.12",
-   "sign": "",
-   "before": "anks # to # run only from # to",
-   "nth": 0,
-   "table": "output/leaders.csv",
-   "where": {
-    "ranked_by": "kill_rate",
-    "league": "nba",
-    "rank": 10
-   },
-   "column": "kill_rate",
-   "scale": 1,
-   "abs": false
-  },
-  {
    "token": "0.52",
    "sign": "",
    "before": "e kill rate has moved by up to",
@@ -3032,7 +3066,7 @@
   {
    "token": "0.81",
    "sign": "",
-   "before": "y up to # per # in the NBA and",
+   "before": " move between archive seasons,",
    "nth": 0,
    "table": "output/stop_fit.csv",
    "where": {

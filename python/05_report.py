@@ -102,17 +102,34 @@ def results() -> str:
             f"difference of at most {bias:.3f} on the overlap seasons; points per 100 opponent "
             f"possessions went from {pp[0]:.1f} to {pp[1]:.1f}.")
     arch_va = va.filter(pl.col("source") == "archive")
+    ordinal = {1: "largest", 2: "second largest", 3: "third largest", 4: "fourth largest",
+               5: "fifth largest", 6: "sixth largest", 7: "seventh largest", 8: "eighth largest",
+               9: "ninth largest", 10: "tenth largest"}
+
+    def newest_move(lg: str) -> tuple[float, int, int]:
+        # The newest season's change in league kill rate, its rank by size
+        # among every season-to-season move in that league, and the move count.
+        k = ls.filter(pl.col("league") == lg).sort("year")["kill_rate"].to_list()
+        mv = [abs(k[i] - k[i - 1]) for i in range(1, len(k))]
+        return k[-1] - k[-2], 1 + sum(m > mv[-1] for m in mv[:-1]), len(mv)
+
+    moves = {lg: newest_move(lg) for lg in LEAGUE}
+    teams = {y: ls.filter((pl.col("league") == "wnba") & (pl.col("year") == y))["teams"].item()
+             for y in (2025, 2026)}
     lines += [
         "",
-        "Those drops are large next to the builder difference but not next to ordinary "
-        "change: from one archive season to the next, the league kill rate has moved by up to "
-        f"{fit['nba']['max_season_change']:.2f} per 100 in the NBA and "
+        "Those drops are large next to the builder difference. Next to ordinary change, they "
+        "differ by league. From one archive season to the next, the league kill rate has moved "
+        f"by up to {fit['nba']['max_season_change']:.2f} per 100 in the NBA and "
         f"{fit['wnba']['max_season_change']:.2f} in the WNBA (median moves "
         f"{fit['nba']['median_season_change']:.2f} and {fit['wnba']['median_season_change']:.2f}). "
-        "WNBA 2026 also had "
-        f"{ls.filter((pl.col('league') == 'wnba') & (pl.col('year') == 2026))['teams'].item()} teams, "
-        f"against {ls.filter((pl.col('league') == 'wnba') & (pl.col('year') == 2025))['teams'].item()} "
-        "in 2025.",
+        + " ".join(
+            f"The {LEAGUE[lg]} drop ({moves[lg][0]:+.2f}) is the "
+            f"{ordinal.get(moves[lg][1], f'number {moves[lg][1]} by size')} of the "
+            f"{LEAGUE[lg]}'s {moves[lg][2]} season-to-season moves."
+            for lg in LEAGUE)
+        + f" WNBA 2026 also had {teams[2026]} teams, against {teams[2025]} in 2025, "
+        "one possible factor in its drop that this study does not test.",
         "",
         "Stop order is less settled than rates in the newest seasons. On the overlap seasons, "
         "the corrected builds move the league-season streakiness z (section 1) away from the "
@@ -124,9 +141,10 @@ def results() -> str:
         + " and ".join(f"{r['team_games_exact']:.1%} of {LEAGUE[r['league']]} {r['season']} team-games"
                        for r in live.iter_rows(named=True))
         + " have possession points equal to their scored points, against at least "
-        + " and ".join(f"{arch_va.filter(pl.col('league') == lg)['team_games_exact'].min():.1%}"
+        # a floor, so rounded down (the 1e-9 keeps an exact value from flooring on float noise)
+        + " and ".join(f"{math.floor(arch_va.filter(pl.col('league') == lg)['team_games_exact'].min() * 1e3 + 1e-9) / 10:.1f}%"
                        for lg in LEAGUE)
-        + " in the archive seasons (NBA and WNBA).",
+        + " in the archive seasons (NBA and WNBA, rounded down).",
 
         "",
         "### 1. What a kill measures beyond the stop rate",
@@ -172,8 +190,9 @@ def results() -> str:
         "",
         f"About 5% of team-seasons would pass 1.96 by chance alone; "
         f"{s['nba']['share_abs_z_over_1_96']:.1%} and {s['wnba']['share_abs_z_over_1_96']:.1%} "
-        "do. Under this definition, no team's defense strings its stops together more than "
-        "its stop rate implies. The WNBA's pooled count is not distinguishable from random "
+        "do. Under this definition, about as many team-seasons look streaky as chance alone "
+        "gives, so no defense stands out for bunching its stops beyond what its own games' "
+        "stop counts give in random order. The WNBA's pooled count is not distinguishable from random "
         f"order (z {s['wnba']['z_game']:+.2f}). The NBA's is slightly below it "
         f"(z {s['nba']['z_game']:+.2f}; {neg} of {nseas.height} seasons below zero), and its "
         "interval just reaches zero. Without the newest season, which comes from the second "
@@ -214,14 +233,20 @@ def results() -> str:
                      f"{b['excess']:+,.0f} ({b['excess_share']:+.2%}) | {b['z']:+.2f} |")
     big = sens.filter(pl.col("seasons") == "all")["excess_share"].abs().max()
     nz = sens.filter((pl.col("league") == "nba") & (pl.col("seasons") == "all"))["z"]
+    # the farthest any 95% interval end reaches, as a share of kills (excess_share's scale)
+    reach = sens.filter(pl.col("seasons") == "all").select(
+        (pl.max_horizontal(pl.col("excess_lo").abs(), pl.col("excess_hi").abs()) / pl.col("kills")).max()
+    ).item()
     lines += [
         "",
-        f"Under every definition, order changes a league's kill total by {big:.2%} or less, so "
-        "the size of the effect is settled: a kill rate is a stop rate in different units. Its "
-        "sign and significance are not. The NBA z runs from "
+        f"Under the {['two', 'three', 'four'][sens.filter(pl.col('seasons') == 'all')['spec'].n_unique() - 2]} definitions "
+        f"tried, order changes a league's kill total by {big:.2%} or less (the 95% intervals "
+        f"reach {reach:.2%}), so the effect is small whichever way period ends are handled: a "
+        "kill rate is a stop rate in different units. Its sign and significance are not "
+        "settled. The NBA z runs from "
         f"{nz.min():+.2f} to {nz.max():+.2f} depending on a choice about period ends that this "
-        "data cannot settle, and three definitions were looked at, not one fixed in advance. "
-        "Why the sign flips is not tested here.",
+        "data cannot settle. The published definition was fixed in advance; the other two were "
+        "added after an outside review. Why the sign flips is not tested here.",
         "",
         "![Kill rate against stop rate](figures/fig1_kill_vs_stop_py.png)",
         "",

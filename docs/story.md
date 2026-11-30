@@ -5,9 +5,9 @@ no league keeps it as a stat. This study counts every kill in 31,197 NBA
 games from 2000-01 to 2025-26 and 3,880 WNBA games from 2009 to 2026,
 6,543,543 possessions in all, and asks whether a kill measures anything a
 defense's stop rate does not. The short answer: very little. Kill rate
-follows stop rate almost exactly, the order of a defense's stops moves its
-kill count by 1.37% or less under every definition tried, and the best kill
-defenses are the best stop defenses.
+follows stop rate almost exactly, and the best kill defenses are the best
+stop defenses. Across a whole league, the order of stops moves the kill
+total by 1.37% or less under each of the three definitions tried.
 The counting does leave a record book worth keeping.
 
 <div class="tiles">
@@ -96,8 +96,9 @@ random-order count; games are independent under that baseline, so the unit
 is the game. About 5% of team-seasons would pass 1.96 by chance alone, and
 5.5% and 4.5% do. They split evenly by direction: in the NBA, 21
 team-seasons sit above +1.96 and 22 below -1.96; in the WNBA, 5 and 5. So,
-under this definition, no defense strings its stops together more than its
-stop rate implies. The WNBA's pooled count is not distinguishable from
+under this definition, about as many team-seasons look streaky as chance
+alone gives, and no defense stands out for bunching its stops beyond what
+its own games' stop counts give in random order. The WNBA's pooled count is not distinguishable from
 random order. The NBA's is slightly below it, with 18 of 26 seasons under
 zero, and its interval just reaches zero. Leaving out the newest season,
 which comes from a second possession builder (below), the NBA figure is
@@ -117,12 +118,14 @@ interchangeable, so two other reasonable definitions are worth running:
 | Each period's last possession dropped first | +1,605 (+0.41%) | +4.56 | +474 (+1.03%) | +4.16 |
 | Streaks reset at each period; stops shuffled within the period | -5,147 (-1.34%) | -14.59 | -619 (-1.37%) | -5.40 |
 
-Read the size, not the sign. Under every definition, order changes a
-league's kill total by 1.37% or less, so a kill rate is still a stop rate in
-different units. Whether the small departure is significant, and in which
-direction, depends on a choice about period ends that this data cannot
-settle: the NBA z runs from -14.59 to +4.56. Three definitions were looked
-at, not one fixed in advance, and why the sign flips is not tested here.
+Read the size, not the sign. Under the three definitions tried, order
+changes a league's kill total by 1.37% or less, and the 95% intervals
+reach 1.87%, so the effect is small whichever way period ends are handled:
+a kill rate is still a stop rate in different units. Whether the small
+departure is significant, and in which direction, depends on a choice about
+period ends that this data cannot settle: the NBA z runs from -14.59 to
++4.56. The published definition was fixed in advance; the other two were
+added after an outside review. Why the sign flips is not tested here.
 
 {{fig:fig2_streak_z_py|Each league-season's z for observed against random-order kills, under the published definition. Seasons scatter around zero inside the dotted lines at plus and minus 1.96; two NBA seasons, 2018-19 (z -2.46) and 2023-24 (z -1.99), fall just below them. The newest season in each league (grey) comes from the second possession builder.}}
 
@@ -193,10 +196,13 @@ For scale, the spread across teams is 0.47 to 0.97 per 100.
 Against that, the NBA's kill rate went from 6.75 in 2024-25 to 6.51 in
 2025-26, and the WNBA's from 8.01 in 2025 to 7.33 in 2026, as points per 100
 opponent possessions rose from 114.8 to 116.2 and from 104.5 to 108.9. Both
-drops are many times the mean builder difference, but not large next to
-ordinary year-to-year change: between archive seasons the league kill rate
-has moved by up to 0.52 per 100 in the NBA and 0.81 in the WNBA. The 2026
-WNBA season also added two teams.
+drops are many times the mean builder difference. Next to ordinary
+year-to-year change, the two leagues differ. Between archive seasons, the NBA's
+league kill rate has moved by up to 0.52 per 100, and five earlier moves
+were bigger than its drop, so the drop is within the usual range. The WNBA's drop is the
+second largest in its series: only one move between archive seasons, 0.81
+per 100, is bigger. The 2026 WNBA season also added two teams, one possible
+factor that this study does not test.
 
 Stop order is less settled than rates. On the overlap seasons, the
 corrected builds move the NBA's league-season streakiness z from -1.99 to
