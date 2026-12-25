@@ -112,3 +112,11 @@ against the committed tables before any edit.
   99.87% captured and 93-99% exact for every season; those hold for the
   archive seasons only. Both now say so, and the data checks give the live
   seasons' figures from `output/validation.csv`.
+
+### Second review fixes, round 2
+
+A checker of the fix above found one copy of the old newest-season z claim
+left in the `python/06_source_check.py` docstring. It now matches the story
+and README: builder differences alone move a season's z by about +0.5 to
++1.2 (`output/source_check.csv`, corrected rows), and the newest seasons may
+carry more. No output, story, or page changed.

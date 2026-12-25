@@ -21,8 +21,10 @@ Writes output/source_check.csv. --check recomputes it and fails on any
 difference, or if a corrected season has rate_corr under 0.99, an absolute
 rate_mean_diff over 0.05, an absolute kills_diff over 2%, offense_agrees
 under 0.998, or z_live and z_archive more than 2 apart. The corrected builds
-shift z by about +0.5 to +1.2 on the overlap seasons, so a newest-season z
-carries that much builder uncertainty; the 2 bound catches a larger drift.
+shift z by about +0.5 to +1.2 on the overlap seasons, so builder
+differences alone move a season's z by about that much. The newest seasons
+may carry more: the overlap seasons do not check their period ends, and
+period-end handling moves z the most. The 2 bound catches a larger drift.
 R/kills.R applies the corrections itself, from the live builds as stored,
 and writes source_check_r.csv; python/03_reconcile.py compares the two.
 """
