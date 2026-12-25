@@ -7,7 +7,7 @@ games from 2000-01 to 2025-26 and 3,880 WNBA games from 2009 to 2026,
 defense's stop rate does not. The short answer: very little. Kill rate
 follows stop rate almost exactly, and the best kill defenses are the best
 stop defenses. Across a whole league, the order of stops moves the kill
-total by 1.37% or less under each of the three definitions tried.
+total by 1.38% or less under each of the three definitions tried.
 The counting does leave a record book worth keeping.
 
 <div class="tiles">
@@ -106,10 +106,11 @@ which comes from a second possession builder (below), the NBA figure is
 
 That reading rests on how the test treats period ends, and they are not
 like other possessions. Pooled over every season, the last possession of a
-period is a stop 72.1% of the time in the NBA (often a heave), against 49.1%
-in the middle of a period, and the one before it only 44.2% (often a quick
-two-for-one shot). The WNBA shows the same pattern (75.6%, 52.0%, and
-46.3%). The random-order test treats every possession in a game as
+period is a stop 72.1% of the time in the NBA, against 49.1% in the middle
+of a period, and the one before it only 44.2%. The WNBA shows the same
+pattern (75.6%, 52.0%, and 46.3%). Why is not tested here: end-of-period
+heaves and quick two-for-one shots are possible, unverified explanations.
+The random-order test treats every possession in a game as
 interchangeable, so two other reasonable definitions are worth running:
 
 | Definition | NBA excess | NBA z | WNBA excess | WNBA z |
@@ -119,7 +120,7 @@ interchangeable, so two other reasonable definitions are worth running:
 | Streaks reset at each period; stops shuffled within the period | -5,147 (-1.34%) | -14.59 | -619 (-1.37%) | -5.40 |
 
 Read the size, not the sign. Under the three definitions tried, order
-changes a league's kill total by 1.37% or less, and the 95% intervals
+changes a league's kill total by 1.38% or less, and the 95% intervals
 reach 1.87%, so the effect is small whichever way period ends are handled:
 a kill rate is still a stop rate in different units. Whether the small
 departure is significant, and in which direction, depends on a choice about
@@ -206,8 +207,11 @@ factor that this study does not test.
 
 Stop order is less settled than rates. On the overlap seasons, the
 corrected builds move the NBA's league-season streakiness z from -1.99 to
--0.83 (2023-24) and from +0.62 to +1.64 (2024-25), so a newest-season z
-carries about that much builder uncertainty. Points also match less often:
+-0.83 (2023-24) and from +0.62 to +1.64 (2024-25), so builder differences
+alone move a season's z by that much. The newest seasons may carry more:
+the overlap seasons check the two builders against each other, not the
+newest seasons' period ends, and period-end handling moves z the most
+(above). Points also match less often:
 91.3% of NBA 2025-26 team-games have possession points equal to their scored
 points, against at least 93.3% in the archive seasons.
 
@@ -218,12 +222,12 @@ points, against at least 93.3% in the archive seasons.
 The random-order baseline treats a game's possessions as interchangeable.
 Period ends are the clearest exception (above); possessions late in close
 games or in garbage time may be others, which the study does not model.
-Every possession counts, including end-of-quarter heaves, as a broadcast
-would count them. Dropping each period's last possession lowers team kill
+Every possession counts, including each period's last possession, as a
+broadcast would count them (the study does not identify heaves). Dropping each period's last possession lowers team kill
 rates by 0.13 per 100 on average in the NBA, with a spread of 0.07 across
 teams, against a spread of 0.54 in the rates themselves; rates with and
-without correlate at 0.992, and Milwaukee stays first. Heaves add kills
-roughly, not exactly, evenly. The study does not test whether kills predict
+without correlate at 0.992, and Milwaukee stays first. Those last
+possessions add kills roughly, not exactly, evenly. The study does not test whether kills predict
 winning beyond stop rate. Free throws that fall outside any possession, such as
 technicals, are not charged to the defense. Record-book margins come from
 summed possession points, so they can differ from the true score by an

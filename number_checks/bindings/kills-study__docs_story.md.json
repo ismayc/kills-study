@@ -55,19 +55,35 @@
    }
   },
   {
-   "token": "1.37%",
+   "token": "1.38%",
    "sign": "",
    "before": " stops moves the kill total by",
    "nth": 0,
    "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
+   "where": {},
+   "column": "expr",
    "scale": 100,
-   "abs": true
+   "abs": false,
+   "expr": {
+    "op": "abs",
+    "args": [
+     {
+      "op": "floor",
+      "args": [
+       {
+        "table": "output/sensitivity.csv",
+        "where": {
+         "league": "wnba",
+         "spec": "reset",
+         "seasons": "all"
+        },
+        "column": "excess_share"
+       },
+       4
+      ]
+     }
+    ]
+   }
   },
   {
    "token": "90%",
@@ -1298,7 +1314,7 @@
   {
    "token": "49.1%",
    "sign": "",
-   "before": "e NBA (often a heave), against",
+   "before": "f the time in the NBA, against",
    "nth": 0,
    "table": "output/period_position.csv",
    "where": {
@@ -1636,19 +1652,35 @@
    "abs": false
   },
   {
-   "token": "1.37%",
+   "token": "1.38%",
    "sign": "",
    "before": "anges a league's kill total by",
    "nth": 0,
    "table": "output/sensitivity.csv",
-   "where": {
-    "league": "wnba",
-    "spec": "reset",
-    "seasons": "all"
-   },
-   "column": "excess_share",
+   "where": {},
+   "column": "expr",
    "scale": 100,
-   "abs": true
+   "abs": false,
+   "expr": {
+    "op": "abs",
+    "args": [
+     {
+      "op": "floor",
+      "args": [
+       {
+        "table": "output/sensitivity.csv",
+        "where": {
+         "league": "wnba",
+         "spec": "reset",
+         "seasons": "all"
+        },
+        "column": "excess_share"
+       },
+       4
+      ]
+     }
+    ]
+   }
   },
   {
    "token": "1.87%",

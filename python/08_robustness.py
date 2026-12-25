@@ -4,8 +4,8 @@ Added November 28, 2026, after an outside review (findings KS-2, KS-3, KS-5,
 KS-6, and KS-8).
 
 Possession position in a period: each game's possessions in a period, in
-game order, are classed as "last" (the period's final possession, often a
-heave), "second_to_last", "first", or "middle", in that order of precedence.
+game order, are classed as "last" (the period's final possession; heaves
+are not identified), "second_to_last", "first", or "middle", in that order of precedence.
 
 Three definitions of the random-order test, each with the exact baseline of
 lib.expected_kills_perm on its own sequences:

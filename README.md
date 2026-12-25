@@ -52,7 +52,7 @@ Uncorrected, the builds would add about 0.40 kills per 100 to every team, a fals
 
 Those drops are large next to the builder difference. Next to ordinary change, they differ by league. From one archive season to the next, the league kill rate has moved by up to 0.52 per 100 in the NBA and 0.81 in the WNBA (median moves 0.13 and 0.24). The NBA drop (-0.25) is the sixth largest of the NBA's 25 season-to-season moves. The WNBA drop (-0.67) is the second largest of the WNBA's 17 season-to-season moves. WNBA 2026 also had 15 teams, against 13 in 2025, one possible factor in its drop that this study does not test.
 
-Stop order is less settled than rates in the newest seasons. On the overlap seasons, the corrected builds move the league-season streakiness z (section 1) away from the archive's: NBA 2023-24 from -1.99 to -0.83, NBA 2024-25 from +0.62 to +1.64, WNBA 2024 from -1.07 to -0.61, WNBA 2025 from +1.08 to +1.86. So a newest-season z carries about that much builder uncertainty. Points also match less often there: 91.3% of NBA 2025-26 team-games and 90.6% of WNBA 2026 team-games have possession points equal to their scored points, against at least 93.3% and 93.0% in the archive seasons (NBA and WNBA, rounded down).
+Stop order is less settled than rates in the newest seasons. On the overlap seasons, the corrected builds move the league-season streakiness z (section 1) away from the archive's: NBA 2023-24 from -1.99 to -0.83, NBA 2024-25 from +0.62 to +1.64, WNBA 2024 from -1.07 to -0.61, WNBA 2025 from +1.08 to +1.86. So builder differences alone move a season's z by that much, and the newest seasons may carry more: the overlap seasons check the two builders against each other, not the newest seasons' period ends, and period-end handling moves z the most (section 1). Points also match less often there: 91.3% of NBA 2025-26 team-games and 90.6% of WNBA 2026 team-games have possession points equal to their scored points, against at least 93.3% and 93.0% in the archive seasons (NBA and WNBA, rounded down).
 
 ### 1. What a kill measures beyond the stop rate
 
@@ -71,7 +71,7 @@ The interval is the excess plus or minus 1.96 standard deviations of the random-
 
 About 5% of team-seasons would pass 1.96 by chance alone; 5.5% and 4.5% do. Under this definition, about as many team-seasons look streaky as chance alone gives, so no defense stands out for bunching its stops beyond what its own games' stop counts give in random order. The WNBA's pooled count is not distinguishable from random order (z +0.83). The NBA's is slightly below it (z -1.85; 18 of 26 seasons below zero), and its interval just reaches zero. Without the newest season, which comes from the second possession source, the NBA excess is -767 (-1,452 to -83), z -2.20, and the WNBA's is +66, z +0.59. The cause of the small NBA deficit is not tested here, and the next table shows it depends on how period ends are handled.
 
-**Period ends.** The random-order baseline treats every possession in a game as interchangeable. Period ends are not. Stop rate by a possession's place in its period (every season pooled; the last possession of a period is often a heave, and the one before it is often a quick shot taken to get the period's last possession):
+**Period ends.** The random-order baseline treats every possession in a game as interchangeable. Period ends are not. Stop rate by a possession's place in its period (every season pooled; why the last two positions differ is not tested here: end-of-period heaves and quick shots taken to get the period's last possession are possible, unverified explanations):
 
 | League | First of period | Middle | Second to last | Last of period |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Two other reasonable definitions of the test, each with its own exact baseline (
 | Each period's last possession dropped first; stops shuffled within the game | +1,605 (+0.41%) | +4.56 | +474 (+1.03%) | +4.16 |
 | Streaks reset at each period; stops shuffled within the period | -5,147 (-1.34%) | -14.59 | -619 (-1.37%) | -5.40 |
 
-Under the three definitions tried, order changes a league's kill total by 1.37% or less (the 95% intervals reach 1.87%), so the effect is small whichever way period ends are handled: a kill rate is a stop rate in different units. Its sign and significance are not settled. The NBA z runs from -14.59 to +4.56 depending on a choice about period ends that this data cannot settle. The published definition was fixed in advance; the other two were added after an outside review. Why the sign flips is not tested here.
+Under the three definitions tried, order changes a league's kill total by 1.38% or less (the 95% intervals reach 1.87%), so the effect is small whichever way period ends are handled: a kill rate is a stop rate in different units. Its sign and significance are not settled. The NBA z runs from -14.59 to +4.56 depending on a choice about period ends that this data cannot settle. The published definition was fixed in advance; the other two were added after an outside review. Why the sign flips is not tested here.
 
 ![Kill rate against stop rate](figures/fig1_kill_vs_stop_py.png)
 
@@ -148,7 +148,7 @@ Every top-10 interval overlaps every other in its league, so the order of the ra
 | 4 | 2023 | LVA | 1.81 | 8.86 | 55.2% | -0.06 |
 | 5 | 2026 | WAS | 1.50 | 8.52 | 52.9% | +1.92 |
 
-**Heaves.** Every possession counts, including end-of-period heaves. Dropping each period's last possession lowers team kill rates (per 100 of the possessions left) by 0.13 on average in the NBA, with a spread of 0.07 across teams (range -0.11 to +0.35), and by 0.16 in the WNBA (spread 0.13, range -0.14 to +0.52). Team rates with and without them correlate at 0.992 and 0.987; 10 and 8 of each league's top 10 stay in the top 10, and the leader does not change in either league. Heaves add kills roughly evenly across teams, not exactly evenly.
+**Each period's last possession.** Every possession counts, including each period's last possession (the study does not identify heaves). Dropping each period's last possession lowers team kill rates (per 100 of the possessions left) by 0.13 on average in the NBA, with a spread of 0.07 across teams (range -0.11 to +0.35), and by 0.16 in the WNBA (spread 0.13, range -0.14 to +0.52). Team rates with and without them correlate at 0.992 and 0.987; 10 and 8 of each league's top 10 stay in the top 10, and the leader does not change in either league. Those last possessions add kills roughly evenly across teams, not exactly evenly.
 
 ### 3. The stop-streak record book
 
@@ -198,9 +198,12 @@ The longest streak of every season: `output/season_records.csv`; the top 25 per 
   newest season can be the builder rather than the game. The builders agree
   less on stop order than on rates, so a newest-season streakiness z carries
   more builder uncertainty (Results).
-- Every possession counts, including end-of-quarter heaves, which are mostly
-  stops. That is how a broadcast would count. Heaves raise team kill rates
-  roughly evenly, not exactly evenly (measured in Results).
+- Every possession counts, including each period's last possession, which is
+  mostly a stop. That is how a broadcast would count. The study does not
+  identify heaves; end-of-period heaves are one possible reason those
+  possessions end in stops so often, not checked here. Those last possessions
+  raise team kill rates roughly evenly, not exactly evenly (measured in
+  Results).
 - Technical and away-from-play free throws that fall outside any possession
   are not counted against the defense; a possession on which the defense
   allows only such free throws is a stop.

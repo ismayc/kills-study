@@ -27,7 +27,7 @@ Made while building (October 19, 2026), each for the reason given:
    scoring team's rises in the V3 running score inside its window, assigned to
    that team's possession (python/lib.py). Points are compared on whole
    seconds because the archive floors its clock; that took points capture from
-   98.8-99.3% to at least 99.87% in every season.
+   98.8-99.3% to at least 99.87% in every archive season.
 5. **The archive's period-start possessions are trusted.** In
    playbyplay-study's live builds, period-start possessions name the wrong
    offense on 37% of their scoring rows; in the archive the listed defense
@@ -71,8 +71,44 @@ Made while building (October 19, 2026), each for the reason given:
 - Every archive OPPONENT abbreviation matched one of its game's two
   LeagueGameLog teams (0 unmatched in 6.2 million possessions).
 - Possession points against every team-game's scored points
-  (`output/validation.csv`): at least 99.87% captured per season, 93-99% of
-  team-games exact; the rest are free throws outside any possession.
+  (`output/validation.csv`): at least 99.87% captured per archive season,
+  93-99% of team-games exact; the live seasons NBA 2025-26 and WNBA 2026
+  capture at least 99.85% (rounded down), with 91.2% and 90.6% of team-games
+  exact (rounded down). The rest are free throws outside any possession.
 - The longest NBA streak (LAC holding NOK scoreless on 22 straight
   possessions, March 1, 2006, 7:45 of Q3 to 7:50 of Q4) was checked against
   the raw V3 rows: NOK sat on 59 points through that span.
+
+## Second review fixes (December 25, 2026)
+
+An outside review and a verifier raised four points. Each was checked
+against the committed tables before any edit.
+
+- **Newest-season z uncertainty (method).** The story and README said a
+  newest-season streakiness z "carries about that much builder uncertainty,"
+  taken from the overlap-season z shifts. The overlap seasons compare the two
+  builders on the same games; they do not check the newest seasons' period
+  ends, and period-end handling moves z the most (`output/sensitivity.csv`:
+  NBA z -1.85 published against +4.56 with each period's last possession
+  dropped). The wording now says builder differences alone move a season's z
+  by that much and that the newest seasons may carry more. The reviewer's
+  per-season period-end figures (stop rate and count of period-final
+  possessions in NBA 2025-26 and WNBA 2026 against the archive seasons) are
+  not in a committed table, so the page does not quote them; adding a
+  per-season period-position table, or checking the live period-end rows
+  against V3, is left open.
+- **Heaves are not identified (overclaim).** The study never classifies
+  heaves or two-for-one shots; `python/08_robustness.py` tags only a
+  possession's place in its period, and `output/heave_effect.csv` measures
+  each period's last possession. "Often a heave" and "often a quick
+  two-for-one shot" are now stated as possible, unverified explanations, and
+  the README paragraph and both Limits sections name the measured quantity,
+  each period's last possession. The table name `heave_effect` is kept.
+- **1.37% ceiling (nit).** The largest league-level excess share is
+  1.3737% (WNBA, streaks reset at each period). "1.37% or less" rounded a
+  ceiling down; the story and the generator (`python/05_report.py`) now round
+  it up, to 1.38%, and the story binding is a rounded-up expression.
+- **Stale data-check figures (nit).** Decision 4 and the data checks gave
+  99.87% captured and 93-99% exact for every season; those hold for the
+  archive seasons only. Both now say so, and the data checks give the live
+  seasons' figures from `output/validation.csv`.

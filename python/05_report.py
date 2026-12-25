@@ -136,7 +136,10 @@ def results() -> str:
         "archive's: "
         + ", ".join(f"{LEAGUE[r['league']]} {r['season']} from {r['z_archive']:+.2f} to {r['z_live']:+.2f}"
                     for r in sc.filter(pl.col("corrected")).sort("league", "year").iter_rows(named=True))
-        + ". So a newest-season z carries about that much builder uncertainty. Points also "
+        + ". So builder differences alone move a season's z by that much, and the newest "
+        "seasons may carry more: the overlap seasons check the two builders against each other, "
+        "not the newest seasons' period ends, and period-end handling moves z the most "
+        "(section 1). Points also "
         "match less often there: "
         + " and ".join(f"{r['team_games_exact']:.1%} of {LEAGUE[r['league']]} {r['season']} team-games"
                        for r in live.iter_rows(named=True))
@@ -206,8 +209,9 @@ def results() -> str:
         "",
         "**Period ends.** The random-order baseline treats every possession in a game as "
         "interchangeable. Period ends are not. Stop rate by a possession's place in its period "
-        "(every season pooled; the last possession of a period is often a heave, and the one "
-        "before it is often a quick shot taken to get the period's last possession):",
+        "(every season pooled; why the last two positions differ is not tested here: "
+        "end-of-period heaves and quick shots taken to get the period's last possession are "
+        "possible, unverified explanations):",
         "",
         "| League | First of period | Middle | Second to last | Last of period |",
         "|---|---|---|---|---|",
@@ -231,7 +235,9 @@ def results() -> str:
         a, b = sv("nba", sp), sv("wnba", sp)
         lines.append(f"| {spec_name[sp]} | {a['excess']:+,.0f} ({a['excess_share']:+.2%}) | {a['z']:+.2f} | "
                      f"{b['excess']:+,.0f} ({b['excess_share']:+.2%}) | {b['z']:+.2f} |")
-    big = sens.filter(pl.col("seasons") == "all")["excess_share"].abs().max()
+    # a ceiling ("or less"), so rounded up to the shown 0.01% (the 1e-9 keeps an exact
+    # value from rising on float noise)
+    big = math.ceil(sens.filter(pl.col("seasons") == "all")["excess_share"].abs().max() * 1e4 - 1e-9) / 1e4
     nz = sens.filter((pl.col("league") == "nba") & (pl.col("seasons") == "all"))["z"]
     # the farthest any 95% interval end reaches, as a share of kills (excess_share's scale)
     reach = sens.filter(pl.col("seasons") == "all").select(
@@ -298,8 +304,9 @@ def results() -> str:
                          f"{r['kill_rate']:.2f} | {r['stop_rate']:.1%} | {r['z_game']:+.2f} |")
         lines.append("")
     lines += [
-        "**Heaves.** Every possession counts, including end-of-period heaves. Dropping each "
-        "period's last possession lowers team kill rates (per 100 of the possessions left) by "
+        "**Each period's last possession.** Every possession counts, including each period's "
+        "last possession (the study does not identify heaves). Dropping each period's last "
+        "possession lowers team kill rates (per 100 of the possessions left) by "
         f"{heave['nba']['mean_drop']:.2f} on average in the NBA, with a spread of "
         f"{heave['nba']['sd_drop']:.2f} across teams (range {heave['nba']['min_drop']:+.2f} to "
         f"{heave['nba']['max_drop']:+.2f}), and by {heave['wnba']['mean_drop']:.2f} in the WNBA "
@@ -311,7 +318,7 @@ def results() -> str:
         + ("the leader does not change in either league. "
            if heave["nba"]["leader_same"] and heave["wnba"]["leader_same"]
            else "the leader changes in at least one league. ")
-        + "Heaves add kills roughly evenly across teams, not exactly evenly.",
+        + "Those last possessions add kills roughly evenly across teams, not exactly evenly.",
         "",
     ]
     lines += ["### 3. The stop-streak record book", "",
